@@ -1,0 +1,1564 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Lockly × Morpheus — Scope of Work</title>
+<meta name="description" content="4 engines. 25 deliverables. A complete growth operation — content, community, affiliates, and analytics — built, deployed, and operated for you." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --c-black: #05070B;
+  --c-surface: #0A0D14;
+  --c-surface-raised: #10141E;
+  --c-surface-elevated: #171C28;
+  --c-border: #232A3A;
+  --c-border-strong: #2F3849;
+  --c-overlay: rgba(5,7,11,0.72);
+  --c-text: #F5F7FA;
+  --c-text-secondary: #9BA3B5;
+  --c-text-tertiary: #6B7388;
+  --c-text-inverse: #05070B;
+  --c-link: #FF5276;
+  --c-hot: #FF3C6A;
+  --c-hot-hover: #FF5276;
+  --c-hot-press: #E02453;
+  --c-hot-glow: rgba(255,60,106,0.35);
+  --c-cool: #00E5C8;
+  --c-cool-hover: #2BF0D6;
+  --c-cool-glow: rgba(0,229,200,0.28);
+  --c-win: #00E86B;
+  --c-loss: #FF3C6A;
+  --c-warning: #FFB23C;
+  --c-info: #4A9EFF;
+  --g-hot-burn: linear-gradient(135deg, #FF3C6A 0%, #FF5276 50%, #E02453 100%);
+  --g-cool-surge: linear-gradient(135deg, #00E5C8 0%, #2BF0D6 100%);
+  --g-surface-depth: linear-gradient(180deg, #0A0D14 0%, #05070B 100%);
+  --ff-display: 'Inter Tight', 'Inter', -apple-system, system-ui, sans-serif;
+  --ff-body: 'Inter', -apple-system, system-ui, sans-serif;
+  --ff-mono: 'JetBrains Mono', 'SF Mono', Menlo, monospace;
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px;
+  --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px;
+  --r-xs: 4px; --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-xl: 24px; --r-pill: 999px;
+  --sh-sm: 0 2px 8px rgba(0,0,0,0.35);
+  --sh-md: 0 8px 24px rgba(0,0,0,0.45);
+  --sh-lg: 0 16px 48px rgba(0,0,0,0.55);
+  --sh-hot-glow: 0 0 32px rgba(255,60,106,0.45);
+  --sh-cool-glow: 0 0 32px rgba(0,229,200,0.35);
+  --t-fast: 120ms; --t-base: 200ms; --t-slow: 320ms;
+  --e-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --engine-03: #4A9EFF;
+  --engine-04: #FF3C6A;
+  --engine-01: #00E5C8;
+  --engine-02: #C84AFF;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; padding: 0;
+  background: var(--c-black);
+  color: var(--c-text);
+  font-family: var(--ff-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.nav {
+  position: sticky; top: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: var(--s-3) var(--s-6);
+  background: rgba(5,7,11,0.82);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--c-border);
+}
+.nav-brand { font-family: var(--ff-display); font-weight: 800; font-size: 1rem; color: var(--c-text); text-decoration: none; }
+.nav-brand span { color: var(--c-hot); }
+.nav-links { display: flex; gap: var(--s-4); flex-wrap: wrap; }
+.nav-links a {
+  font-family: var(--ff-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--c-text-secondary); text-decoration: none; transition: color var(--t-fast);
+}
+.nav-links a:hover { color: var(--c-hot); }
+
+.section { padding: var(--s-9) var(--s-6); max-width: 1200px; margin: 0 auto; }
+.section-divider { border: 0; border-top: 1px solid var(--c-border); margin: 0; }
+
+h1, h2, h3, h4 { font-family: var(--ff-display); line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 900; }
+h2 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); font-weight: 800; }
+h3 { font-size: clamp(1.1rem, 2vw, 1.5rem); font-weight: 700; }
+h4 { font-size: 1rem; font-weight: 700; }
+p { margin: 0 0 var(--s-4) 0; }
+.eyebrow {
+  font-family: var(--ff-mono); font-size: 0.75rem; text-transform: uppercase;
+  letter-spacing: 0.12em; color: var(--c-text-secondary); margin-bottom: var(--s-3);
+}
+.gradient-text {
+  background: linear-gradient(135deg, var(--c-hot) 0%, var(--c-cool) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.text-hot { color: var(--c-hot); }
+.text-cool { color: var(--c-cool); }
+
+.btn {
+  display: inline-flex; align-items: center; gap: var(--s-2);
+  padding: var(--s-3) var(--s-5); border-radius: var(--r-pill);
+  font-family: var(--ff-display); font-weight: 700; font-size: 0.95rem;
+  text-decoration: none; cursor: pointer; border: none;
+  transition: all var(--t-base) var(--e-standard);
+}
+.btn-hot { background: var(--g-hot-burn); color: #fff; box-shadow: var(--sh-hot-glow); }
+.btn-hot:hover { transform: translateY(-2px); box-shadow: 0 0 48px rgba(255,60,106,0.55); }
+.btn-ghost { background: transparent; color: var(--c-text); border: 1px solid var(--c-border-strong); }
+.btn-ghost:hover { border-color: var(--c-hot); color: var(--c-hot); }
+.btn-xl { padding: var(--s-4) var(--s-7); font-size: 1.1rem; }
+
+.card {
+  background: var(--c-surface-raised);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-lg);
+  padding: var(--s-5);
+  box-shadow: var(--sh-sm);
+}
+.card-grid { display: grid; gap: var(--s-5); }
+.card-grid-3 { grid-template-columns: repeat(3, 1fr); }
+
+.stat-row { display: flex; flex-wrap: wrap; gap: var(--s-5); justify-content: center; margin-top: var(--s-6); }
+.stat { text-align: center; }
+.stat-value { font-family: var(--ff-display); font-weight: 900; font-size: clamp(1.8rem, 3vw, 2.6rem); }
+.stat-label { font-family: var(--ff-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--c-text-secondary); margin-top: var(--s-1); }
+
+.engine-section { padding: var(--s-9) var(--s-6); max-width: 1200px; margin: 0 auto; }
+.engine-header { display: flex; align-items: center; gap: var(--s-4); margin-bottom: var(--s-7); }
+.engine-number {
+  font-family: var(--ff-mono); font-weight: 600; font-size: 0.75rem;
+  padding: var(--s-2) var(--s-3); border-radius: var(--r-sm);
+  text-transform: uppercase; letter-spacing: 0.1em;
+}
+.engine-tag { font-family: var(--ff-mono); font-size: 0.72rem; color: var(--c-text-tertiary); }
+
+.deliverable-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--s-4); margin: var(--s-6) 0; }
+.deliverable-card {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+  padding: var(--s-5);
+  border-left: 3px solid var(--c-border);
+}
+.deliverable-card h4 { margin-bottom: var(--s-2); }
+.deliverable-card p { font-size: 0.9rem; color: var(--c-text-secondary); margin: 0; }
+.deliverable-id { font-family: var(--ff-mono); font-size: 0.72rem; color: var(--c-text-tertiary); margin-bottom: var(--s-2); }
+
+.workflow-box {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-lg);
+  padding: var(--s-6);
+  margin: var(--s-5) 0;
+}
+
+.kpi-row { display: flex; flex-wrap: wrap; gap: var(--s-4); margin: var(--s-5) 0; }
+.kpi {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+  padding: var(--s-4);
+  flex: 1; min-width: 180px;
+  text-align: center;
+}
+.kpi-value { font-family: var(--ff-display); font-weight: 800; font-size: 1.4rem; }
+.kpi-label { font-size: 0.78rem; color: var(--c-text-secondary); margin-top: var(--s-1); }
+
+.invest-card {
+  max-width: 700px; margin: 0 auto;
+  background: var(--c-surface-raised);
+  border: 2px solid var(--c-hot);
+  border-radius: var(--r-xl);
+  padding: var(--s-7);
+  box-shadow: var(--sh-hot-glow);
+}
+
+.cta-section {
+  text-align: center; padding: var(--s-9) var(--s-6);
+  max-width: 800px; margin: 0 auto;
+}
+.step-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-5); margin: var(--s-6) 0; text-align: center; }
+.step-number {
+  font-family: var(--ff-display); font-weight: 900; font-size: 2rem;
+  color: var(--c-hot); margin-bottom: var(--s-2);
+}
+
+details { margin: var(--s-4) 0; }
+details summary {
+  font-family: var(--ff-display); font-weight: 700; font-size: 1.05rem;
+  cursor: pointer; padding: var(--s-4);
+  background: var(--c-surface-raised);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+  list-style: none;
+  display: flex; align-items: center; gap: var(--s-3);
+}
+details summary::before { content: '+'; font-family: var(--ff-mono); color: var(--c-hot); font-weight: 700; }
+details[open] summary::before { content: '−'; }
+details[open] summary { border-radius: var(--r-md) var(--r-md) 0 0; border-bottom: none; }
+
+.pillar-icon { font-size: 1.5rem; margin-bottom: var(--s-3); display: block; }
+
+/* Line-item lists inside deliverable cards */
+.line-items {
+  list-style: none; padding: 0; margin: var(--s-3) 0 0 0;
+  font-size: 0.84rem; color: var(--c-text-secondary);
+}
+.line-items li {
+  padding: var(--s-1) 0 var(--s-1) var(--s-5);
+  position: relative;
+  border-bottom: 1px solid rgba(35,42,58,0.5);
+}
+.line-items li:last-child { border-bottom: none; }
+.line-items li::before {
+  content: '›'; position: absolute; left: var(--s-2); top: var(--s-1);
+  font-family: var(--ff-mono); color: var(--c-text-tertiary); font-weight: 600;
+}
+
+/* Two-component pricing */
+.pricing-split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-5); text-align: center; }
+.pricing-component { padding: var(--s-6) var(--s-5); }
+.pricing-amount { font-family: var(--ff-display); font-weight: 900; font-size: clamp(1.8rem,4vw,2.8rem); }
+.pricing-label { font-family: var(--ff-mono); font-size: 0.78rem; color: var(--c-text-secondary); margin-top: var(--s-2); }
+.pricing-desc { font-size: 0.85rem; color: var(--c-text-tertiary); margin-top: var(--s-3); }
+
+/* Orchestration section */
+.flow-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s-5); margin: var(--s-6) 0; }
+.flow-card {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-lg);
+  padding: var(--s-5);
+  position: relative;
+}
+.flow-card h4 { margin-bottom: var(--s-3); }
+.flow-card p { font-size: 0.9rem; color: var(--c-text-secondary); margin: 0; }
+.flow-arrow {
+  font-family: var(--ff-mono); font-size: 0.8rem;
+  color: var(--c-text-tertiary); padding: var(--s-1) 0;
+}
+
+/* Scope boundaries */
+.scope-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s-5); margin: var(--s-6) 0; }
+.scope-list { list-style: none; padding: 0; margin: 0; }
+.scope-list li {
+  font-size: 0.9rem; color: var(--c-text-secondary);
+  padding: var(--s-3) 0; border-bottom: 1px solid var(--c-border);
+  padding-left: var(--s-5);
+  position: relative;
+}
+.scope-list li:last-child { border-bottom: none; }
+.scope-list li::before {
+  position: absolute; left: 0; top: var(--s-3);
+  font-family: var(--ff-mono); font-size: 0.85rem;
+}
+.scope-included li::before { content: '✓'; color: var(--c-win); }
+.scope-excluded li::before { content: '—'; color: var(--c-text-tertiary); }
+
+/* SOW table */
+.sow-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin: var(--s-5) 0; }
+.sow-table th {
+  font-family: var(--ff-mono); font-size: 0.72rem; text-transform: uppercase;
+  letter-spacing: 0.08em; color: var(--c-text-secondary);
+  text-align: left; padding: var(--s-3) var(--s-4);
+  border-bottom: 2px solid var(--c-border-strong);
+}
+.sow-table td {
+  padding: var(--s-3) var(--s-4);
+  border-bottom: 1px solid var(--c-border);
+  color: var(--c-text-secondary);
+  vertical-align: top;
+}
+.sow-table tr:hover td { background: var(--c-surface); }
+.sow-table .sow-id { font-family: var(--ff-mono); font-size: 0.78rem; color: var(--c-text-tertiary); white-space: nowrap; }
+
+/* Character tag */
+.char-tag {
+  display: inline-block; font-family: var(--ff-mono); font-size: 0.68rem;
+  padding: 2px 8px; border-radius: var(--r-pill);
+  background: var(--c-surface-elevated); border: 1px solid var(--c-border);
+  color: var(--c-text-secondary); margin: 2px 2px;
+}
+
+/* Compliance pipeline */
+.compliance-pipeline { display: flex; gap: var(--s-3); flex-wrap: wrap; margin: var(--s-4) 0; }
+.compliance-gate {
+  background: var(--c-surface-elevated);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-sm);
+  padding: var(--s-2) var(--s-3);
+  font-family: var(--ff-mono); font-size: 0.72rem;
+  color: var(--c-text-secondary);
+  display: flex; align-items: center; gap: var(--s-2);
+}
+.compliance-gate::after { content: '→'; color: var(--c-text-tertiary); margin-left: var(--s-2); }
+.compliance-gate:last-child::after { content: '✓'; color: var(--c-win); }
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .card-grid-3, .step-grid { grid-template-columns: 1fr; }
+  .deliverable-grid { grid-template-columns: 1fr; }
+  .section, .engine-section { padding: var(--s-7) var(--s-4); }
+  .hero { padding: var(--s-8) var(--s-4); min-height: 80vh; }
+  .stat-row { gap: var(--s-4); }
+  .engine-header { flex-direction: column; align-items: flex-start; }
+  .flow-grid, .scope-grid, .pricing-split { grid-template-columns: 1fr; }
+  .pricing-component { border-right: none !important; border-bottom: 1px solid var(--c-border); }
+  .compliance-pipeline { flex-direction: column; }
+  .sow-table { font-size: 0.78rem; }
+  .sow-table th, .sow-table td { padding: var(--s-2) var(--s-3); }
+}
+@media (max-width: 480px) {
+  .kpi-row { flex-direction: column; }
+  .hero { min-height: 70vh; }
+}
+
+.hero {
+  min-height: 90vh; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center;
+  padding: var(--s-10) var(--s-6);
+  background: radial-gradient(ellipse at 30% 20%, rgba(255,60,106,0.12) 0%, transparent 50%),
+              radial-gradient(ellipse at 70% 80%, rgba(0,229,200,0.08) 0%, transparent 50%),
+              var(--c-black);
+}
+.hero h1 { margin-bottom: var(--s-4); max-width: 900px; }
+.hero-sub { font-size: clamp(1rem, 2vw, 1.25rem); color: var(--c-text-secondary); max-width: 750px; margin-bottom: var(--s-7); }
+.hero-ctas { display: flex; gap: var(--s-4); flex-wrap: wrap; justify-content: center; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#hero" class="nav-brand">Lockly <span>&times;</span> Morpheus</a>
+  <div class="nav-links">
+    <a href="#scope">Scope</a>
+    <a href="#engine-01">Affiliates</a>
+    <a href="#engine-04">Content</a>
+    <a href="#engine-02">Community</a>
+    <a href="#engine-03">Analytics</a>
+    <a href="#orchestration">Orchestration</a>
+    <a href="#value">Value</a>
+    <a href="#start">Get Started</a>
+  </div>
+</nav>
+
+<!-- S1 — HERO -->
+<section id="hero" class="hero">
+  <p class="eyebrow">Scope of Work</p>
+  <h1>Lockly <span class="gradient-text">&times;</span> Morpheus</h1>
+  <p class="hero-sub">4 engines. 25 deliverables. A complete growth operation &mdash; content, community, affiliates, and analytics &mdash; built, deployed, and operated for you.</p>
+  <div class="stat-row">
+    <div class="stat"><div class="stat-value text-hot">4</div><div class="stat-label">Engines</div></div>
+    <div class="stat"><div class="stat-value">25</div><div class="stat-label">Deliverables</div></div>
+    <div class="stat"><div class="stat-value text-cool">7</div><div class="stat-label">AI Characters</div></div>
+    <div class="stat"><div class="stat-value">5</div><div class="stat-label">Platforms</div></div>
+    <div class="stat"><div class="stat-value text-hot">3</div><div class="stat-label">Target Geos</div></div>
+    <div class="stat"><div class="stat-value">1</div><div class="stat-label">Dedicated Operator</div></div>
+  </div>
+  <div class="hero-ctas" style="margin-top:var(--s-7)">
+    <a href="#scope" class="btn btn-hot btn-xl">See the Full Scope</a>
+    <a href="#start" class="btn btn-ghost btn-xl">Get Started</a>
+  </div>
+</section>
+
+<hr class="section-divider" />
+
+<!-- S2 — SCOPE OVERVIEW -->
+<section id="scope" class="section">
+  <p class="eyebrow">Overview</p>
+  <h2>What This Scope of Work Covers</h2>
+
+  <p style="color:var(--c-text-secondary);max-width:800px;margin-top:var(--s-5)">
+    This document defines the complete growth operation Morpheus will build, deploy, and operate for Lockly. Four interconnected engines &mdash; analytics, content, affiliates, and community &mdash; working as a single system, driven by real attribution data, producing measurable outcomes across LATAM, Africa, and Southeast Asia.
+  </p>
+  <p style="color:var(--c-text-secondary);max-width:800px">
+    Every deliverable below has been defined to the level of acceptance criteria so there are zero questions about what is being provided, how it operates, and what success looks like. Morpheus owns the build and daily operation. Lockly retains full control of player data, approvals, and regulatory responsibility.
+  </p>
+
+  <div class="card-grid card-grid-3" style="margin-top:var(--s-7)">
+    <div class="card">
+      <span class="pillar-icon">&#9881;</span>
+      <h4>Full Infrastructure</h4>
+      <p style="font-size:0.9rem;color:var(--c-text-secondary)">Attribution configuration, Growth Brain knowledge base, AI production pipeline, compliance architecture, distribution systems, community bots &mdash; all built and maintained by Morpheus. Lockly provides access; Morpheus builds the machine.</p>
+    </div>
+    <div class="card">
+      <span class="pillar-icon">&#9889;</span>
+      <h4>Speed to Value</h4>
+      <p style="font-size:0.9rem;color:var(--c-text-secondary)">Every engine is designed to produce measurable output from day one of operation. Attribution is the first system configured. Content, community presence, and affiliate outreach begin producing attributed player activity as each engine goes live.</p>
+    </div>
+    <div class="card">
+      <span class="pillar-icon">&#128270;</span>
+      <h4>Complete Transparency</h4>
+      <p style="font-size:0.9rem;color:var(--c-text-secondary)">Daily growth briefings, weekly engine scorecards, monthly board reports. Both parties see identical source data from Lockly's own back office. No estimates, no manual aggregation &mdash; live numbers, every day.</p>
+    </div>
+  </div>
+
+  <div class="workflow-box" style="margin-top:var(--s-7)">
+    <h4 style="margin-bottom:var(--s-4)">What Lockly Provides</h4>
+    <p style="font-size:0.9rem;color:var(--c-text-secondary);margin:0">
+      Back-office read access for attribution and reporting &bull;
+      AI platform API credentials for content production &bull;
+      Review and approval of content, messaging, and bonus structures &bull;
+      Single point of contact for weekly alignment &bull;
+      Bonus code and incentive structure decisions &bull;
+      VIP threshold definitions and player UGC permissions &bull;
+      Community rule settings
+    </p>
+  </div>
+</section>
+
+<!-- S3 — ENGINE 01: AFFILIATE & INFLUENCER MACHINE -->
+<section id="engine-01" class="engine-section">
+  <div class="engine-header">
+    <span class="engine-number" style="background:rgba(0,229,200,0.15);color:var(--engine-01)">Engine 01</span>
+    <div>
+      <h2>Affiliate &amp; Influencer Machine</h2>
+      <span class="engine-tag">SOW 1.1 &ndash; 1.6 &middot; Revenue multiplication</span>
+    </div>
+  </div>
+
+  <p style="color:var(--c-text-secondary);max-width:800px">
+    Morpheus runs the full affiliate pipeline &mdash; sourcing, qualification, vetting, negotiation, onboarding, performance management. Lockly approves all deal terms before activation. Every recruited player is attributed with a unique tracking tag and measured in Lockly's back office.
+  </p>
+
+  <!-- Deliverables -->
+  <h3 style="margin-top:var(--s-7);margin-bottom:var(--s-4)">Deliverables &mdash; Line by Line</h3>
+  <div class="deliverable-grid" style="grid-template-columns:1fr">
+
+    <div class="deliverable-card" style="border-left-color:var(--engine-01)">
+      <div class="deliverable-id">SOW 1.1</div>
+      <h4>Prospect Scraping &amp; Qualification</h4>
+      <p>Continuous automated discovery of potential affiliate and influencer partners across gambling and crypto niches, scored and ranked for outreach.</p>
+      <ul class="line-items">
+        <li>Automated scraping across crypto casino review sites, gambling Telegram groups, Discord servers, X personalities, YouTube/Kick streamers</li>
+        <li>Scoring engine &mdash; audience size, audience quality (bot ratio, engagement), geo overlap with LATAM/Africa/SEA</li>
+        <li>Brand safety scoring &mdash; reputation risk, prior gambling affinity, competitor exclusivity check</li>
+        <li>Auto-qualify threshold (&ge; 0.60 score) for outreach queue entry</li>
+        <li>Auto-disqualify rules &mdash; minor-targeting, scam history, restricted-geo-primary, competitor-exclusive</li>
+        <li>Brand safety verification on every prospect before outreach</li>
+        <li>Weekly prospect list refresh with new adds and status updates on existing rows</li>
+        <li>Growth Brain integration &mdash; all prospects stored in structured prospects table</li>
+      </ul>
+    </div>
+
+    <div class="deliverable-card" style="border-left-color:var(--engine-01)">
+      <div class="deliverable-id">SOW 1.2</div>
+      <h4>Multi-Channel Outreach Sequences</h4>
+      <p>Personalized multi-touch sequences moving qualified prospects from cold to closed. Lockly's transparent back-office access is the lead differentiator.</p>
+      <ul class="line-items">
+        <li>Day 0 cold outreach &mdash; personalized with name, audience size, and specific value proposition</li>
+        <li>Day 3 follow-up touch</li>
+        <li>Day 7 third touch</li>
+        <li>Day 14 nurture #1</li>
+        <li>Day 28 nurture #2</li>
+        <li>Day 60 dormant re-engagement</li>
+        <li>Channel priority: email first, Telegram second, X DM tertiary</li>
+        <li>A/B testing on all outreach copy &mdash; Morpheus writes and optimizes</li>
+        <li>Lockly template approval before any sequence goes live</li>
+        <li>Compliance clearance on all sequences before activation</li>
+        <li>CAN-SPAM and GDPR-equivalent unsubscribe handling</li>
+        <li>Character discipline enforced &mdash; outreach is always Morpheus operator voice, never in HH character voice</li>
+      </ul>
+    </div>
+
+    <div class="deliverable-card" style="border-left-color:var(--engine-01)">
+      <div class="deliverable-id">SOW 1.3</div>
+      <h4>NGR Deal Pipeline &amp; Sub-Attribution</h4>
+      <p>Full contract-to-activation pipeline including tiered partner structure, sub-attribution tag issuance, and monthly reconciliation.</p>
+      <ul class="line-items">
+        <li>3-tier partner structure &mdash; Starter (10% of Morpheus cut), Growth (20%), Elite (30%)</li>
+        <li>Partner classification &mdash; pure NGR, hybrid, or sub-affiliate</li>
+        <li>Standard partner agreement template (drafted by legal)</li>
+        <li>Per-deal variation review by Nick before signing</li>
+        <li>Digital contract execution (DocuSign or equivalent)</li>
+        <li>Sub-attribution tag issuance within 24h of countersign</li>
+        <li>Engine 03 integration &mdash; sub-token resolution at every attribution rollup</li>
+        <li>First-touch verification within 14 days of activation</li>
+        <li>Monthly reconciliation &mdash; attribution_rollups joined to payouts table per partner</li>
+        <li>Variance monitoring &mdash; target &lt;2% between expected and actual payouts</li>
+        <li>Nick approval on all tier assignments</li>
+      </ul>
+    </div>
+
+    <div class="deliverable-card" style="border-left-color:var(--engine-01)">
+      <div class="deliverable-id">SOW 1.4</div>
+      <h4>Pre-VPN Lead Capture Funnel</h4>
+      <p>Landing page capturing players who would otherwise bounce at Lockly's geo-gated screen. Turns zero-data bounces into attributed signups.</p>
+      <ul class="line-items">
+        <li>Morpheus-hosted capture page &mdash; brand-kit compliant, mobile-first (90%+ traffic is mobile)</li>
+        <li>Single-field capture: email OR Telegram handle with bonus incentive</li>
+        <li>Automated email nurture sequence:
+          <ul class="line-items" style="margin-top:var(--s-1)">
+            <li>Email 1: Welcome + Lockly onboarding guide (including VPN steps if geo requires)</li>
+            <li>Email 2: Character hook from the referring character</li>
+            <li>Email 3 (Day 3): Bonus code if still unregistered</li>
+          </ul>
+        </li>
+        <li>Attribution fire &mdash; when player signs up at Lockly, email subscriber tagged as converted</li>
+        <li>Compliance chips on capture page &mdash; age ribbon, AI disclosure, geo chip, responsible gambling</li>
+        <li>A/B testing on hook copy and page layout</li>
+        <li>Unsubscribe handling + preference center</li>
+        <li>PII isolation &mdash; emails stored in separate Morpheus email platform with Lockly-permissioned export only</li>
+      </ul>
+    </div>
+
+    <div class="deliverable-card" style="border-left-color:var(--engine-01)">
+      <div class="deliverable-id">SOW 1.5</div>
+      <h4>Influencer Vetting Protocol</h4>
+      <p>Deep-vet process for every influencer before any co-marketing engagement. Higher risk than pure affiliates = higher scrutiny.</p>
+      <ul class="line-items">
+        <li>Reputation scan &mdash; past 12 months of content scanned for scandals, controversy, brand-safety issues</li>
+        <li>Audience quality analysis &mdash; bot ratio, engagement rate, geo distribution, age distribution (21+ required)</li>
+        <li>Content history review &mdash; prior gambling content, exclusive competitor ties</li>
+        <li>Legal review &mdash; ongoing disputes, reputational threats</li>
+        <li>Character fit assessment &mdash; does the influencer's persona align with any HH character without canon conflict?</li>
+        <li>Platform health check &mdash; platform strikes or warnings in past 12 months</li>
+        <li>Automated initial scoring pass + manual review by affiliate lead</li>
+        <li>Score &ge; 0.75 and no red flags &rarr; proceed to Starter/Growth outreach</li>
+        <li>Score &ge; 0.85 &rarr; escalate to Nick for potential Elite consideration</li>
+        <li>Any red flag (scandal, exclusive ties, legal dispute) &rarr; hard reject</li>
+        <li>Written vetting report per prospect stored in Growth Brain</li>
+        <li>Pattern detection on rejection types to improve future scoring</li>
+      </ul>
+    </div>
+
+    <div class="deliverable-card" style="border-left-color:var(--engine-01)">
+      <div class="deliverable-id">SOW 1.6</div>
+      <h4>Weekly Affiliate Performance Report</h4>
+      <p>Monday 09:00 BRT comprehensive report covering pipeline, partner performance, NGR contribution, and retention flags.</p>
+      <ul class="line-items">
+        <li>Pipeline funnel &mdash; prospects scraped &rarr; qualified &rarr; in-outreach &rarr; replied &rarr; called &rarr; signed &rarr; activated</li>
+        <li>Partner leaderboard &mdash; top 10 by NGR contribution with 7-day delta</li>
+        <li>New activations &mdash; partners who went live last week with first-week performance</li>
+        <li>Retention flags &mdash; partners below expected performance threshold</li>
+        <li>Per-affiliate metrics: clicks, registrations, FTDs, NGR, traffic quality, LTV vs. platform average</li>
+        <li>Payout summary &mdash; what was paid last week, what's coming this week</li>
+        <li>Qualitative narrative reflecting this week's actual pipeline state</li>
+        <li>Action items and escalations for Max + Nick</li>
+        <li>Privacy enforcement &mdash; no raw player PII, only opaque IDs + aggregated NGR</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- Operational Cadence -->
+  <div class="workflow-box">
+    <h4 style="margin-bottom:var(--s-4)">The Affiliate Flywheel</h4>
+    <p style="font-size:0.9rem;color:var(--c-text-secondary);margin-bottom:var(--s-3)"><strong style="color:var(--c-text)">Continuous:</strong> Prospect scraping runs weekly. New qualified prospects enter the outreach queue automatically when they score above threshold.</p>
+    <p style="font-size:0.9rem;color:var(--c-text-secondary);margin-bottom:var(--s-3)"><strong style="color:var(--c-text)">Weekly:</strong> Outreach sequences in active cadence. Performance report delivered Monday 09:00 BRT. Underperformers flagged, top performers flagged for scaling.</p>
+    <p style="font-size:0.9rem;color:var(--c-text-secondary);margin:0"><strong style="color:var(--c-text)">Monthly:</strong> Full pipeline review. Partner leaderboard. Payout reconciliation. Tier promotions evaluated. New geo expansion assessed.</p>
+  </div>
+
+  <!-- SLAs -->
+  <h3 style="margin-top:var(--s-6);margin-bottom:var(--s-4)">Execution SLAs</h3>
+  <div class="kpi-row">
+    <div class="kpi"><div class="kpi-value" style="color:var(--engine-01)">100%</div><div class="kpi-label">Influencer pre-vet before outreach</div></div>
+    <div class="kpi"><div class="kpi-value" style="color:var(--engine-01)">&lt;24h</div><div class="kpi-label">Sub-tag issuance after signing</div></div>
+    <div class="kpi"><div class="kpi-value" style="color:var(--engine-01)">100%</div><div class="kpi-label">Weekly report on-time</div></div>
+    <div class="kpi"><div class="kpi-value" style="color:var(--engine-01)">&lt;2%</div><div class="kpi-label">Payout reconciliation variance</div></div>
+  </div>
+</section>
+
+<hr class="section-divider" />
+
+<!-- S4 — ENGINE 04: AI CONTENT & UGC DISTRIBUTION -->
+<section id="engine-04" class="engine-section">
+  <div class="engine-header">
+    <span class="engine-number" style="background:rgba(255,60,106,0.15);color:var(--engine-04)">Engine 04</span>
+    <div>
+      <h2>AI Content &amp; UGC Distribution</h2>
+      <span class="engine-tag">SOW 4.1 &ndash; 4.6 &middot; The highest lever</span>
+    </div>
+  </div>
+
+  <p style="color:var(--c-text-secondary);max-width:800px">
+    AI-driven gambling character brands producing content across TikTok, Instagram, YouTube Shorts, X, and community channels. All accounts and assets owned 100% by Lockly. Morpheus builds and operates the entire production pipeline. Every piece carries a tracked referral link. Every piece clears a 4-layer compliance gate before it ships.
+  </p>
+
+  <!-- Characters -->
+  <h3 style="margin-top:var(--s-7);margin-bottom:var(--s-4)">The 7 Character Brands</h3>
+  <div class="deliverable-grid">
+    <div class="deliverable-card" style="border-left-color:var(--engine-04)">
+      <h4>Marco Vale</h4>
+      <p>Italian-American whale, 38. Quiet luxury authority. Brazil anchor and cross-geo English VIP whale funnel. High-roller lifestyle content that builds aspirational trust.</p>
+    </div>
+    <div class="deliverable-card" style="border-left-color:var(--engine-04)">
+      <h4>Scarlett Monroe</h4>
+      <p>Miami ambiguous-global, 26. Parasocial lucky-girl pilot. Young male cross-geo English audience. Launch pilot character &mdash; first to go live on all platforms.</p>
+    </div>
+    <div class="deliverable-card" style="border-left-color:var(--engine-04)">
+      <h4>Lucky Louie</h4>
+      <p>Brooklyn Italian godfather, 68. Scorsese-coded old-school authority. Cross-geo English anchor, brand-deal magnet. Older demographic trust builder.</p>
+    </div>
+    <div class="deliverable-card" style="border-left-color:var(--engine-04)">
+      <h4>Aria Zhao</h4>
+      <p>Chinese-American crypto queen, 24. Bay Area &plus; Shanghai fluent. Highest-LTV fit for crypto casino audience. Philippines/SEA primary, cross-geo crypto, Mandarin capability.</p>
+    </div>
+    <div class="deliverable-card" style="border-left-color:var(--engine-04)">
+      <h4>Coco Diamonds</h4>
+      <p>Atlanta Black American craps queen, 27. AAVE-authentic. Nigeria (Lagos) primary, cross-geo English Black diaspora audience. Real voice, real community.</p>
+    </div>
+    <div class="deliverable-card" style="border-left-color:var(--engine-04)">
+      <h4>Granny Jackpot</h4>
+      <p>Reno slot queen, 75. Wholesome moral-compass anchor. Cross-geo English. Facebook and boomer TikTok edge &mdash; her clips travel where no other character can.</p>
+    </div>
+    <div class="deliverable-card" style="border-left-color:var(--engine-04)">
+      <h4>Rocco the Raccoon</h4>
+      <p>Photoreal raccoon mascot. No language, jazz-noir narrator VO. Global &mdash; no geo gate, no language requirement. Universal viral and merch potential.</p>
+    </div>
+  </div>
+
+  <!-- Deliverables -->
+  <h3 style="margin-top:var(--s-7);margin-bottom:var(--s-4)">Deliverables &mdash; Line by Line</h3>
+  <div class="deliverable-grid" style="grid-template-columns:1fr">
+
+    <div class="deliverable-card" style="border-left-color:var(--engine-04)">
+      <div class="deliverable-id">SOW 4.1</div>
+      <h4>Character &amp; Storyline Architecture</h4>
+      <p>Full deployment of all 7 characters into Lockly context. Each character is a complete brand with visual identity, personality framework, multi-month narrative arcs, and platform-specific presence.</p>
+      <ul class="line-items">
+        <li>7 character deployment wrappers &mdash; Lockly-specific geo/language mix, platform weights, referral tag patterns, brand-kit refs (overlays on locked parent IP, never duplicates)</li>
+        <li>Per-character visual profile &mdash; consistent look, style, wardrobe, setting across all platforms</li>
+        <li>Per-character personality framework &mdash; voice, tone, vocabulary, catchphrases, speech patterns</li>
+        <li>Season arc planner &mdash; per-character multi-month storyline beats (intro &rarr; rivalry &rarr; comeback &rarr; stakes raise &rarr; community moment &rarr; finale/pivot)</li>
+        <li>Cross-character interaction map &mdash; every allowed crossover pre-defined (when Marco meets Scarlett, when Louie mentors Coco, when Rocco steals from Aria)</li>
+        <li>Lockly-contextualized taglines &mdash; per-platform bio copy per character (35 bios: 7 chars &times; 5 platforms)</li>
+        <li>Geo-specific storyline overlays &mdash; Brazil carnival for Marco, Lagos nightlife for Coco, Manila crypto scene for Aria</li>
+        <li>Character canon compliance verification &mdash; lorekeeper review of every wrapper against locked parent IP</li>
+        <li>Lockly executive approval on all character concepts before production begins</li>
+      </ul>
+    </div>
+
+    <div class="deliverable-card" style="border-left-color:var(--engine-04)">
+      <div class="deliverable-id">SOW 4.2</div>
+      <h4>AI Video Production Pipeline</h4>
+      <p>End-to-end content factory. Idea in, compliance-cleared posted video out. Every piece carries attribution, passes compliance, and logs to the Growth Brain.</p>
+      <ul class="line-items">
+        <li>Idea intake system &mdash; research-backed idea generation per character, geo, and platform, each logged with unique ID</li>
+        <li>Script writing &mdash; in-character scripts with referral tag placement, compliance markers, and hook optimization</li>
+        <li>AI visual generation &mdash; character-consistent imagery using Lockly's existing AI platform as creative backend</li>
+        <li>Voice performance &mdash; character-matched voice via ElevenLabs or equivalent, cadence and personality enforced</li>
+        <li>Video editing and assembly &mdash; compliance overlays, referral tag stamps, platform-specific formatting (9:16 safe zones, disclosure chips)</li>
+        <li>4-layer compliance gate integration &mdash; every piece passes Canon &rarr; Memory &rarr; Gambling Vertical &rarr; Operator Approval before distribution</li>
+        <li>Distribution scheduling &mdash; geo-optimal peak windows per platform algorithm</li>
+        <li>Format library &mdash; character skits, win reactions, &ldquo;first session&rdquo; narratives, gambling lifestyle, tutorial/explainer, behind-the-scenes</li>
+        <li>Rework loop management &mdash; compliance failures re-enter pipeline at the correct stage (target: &le; 1.2 rework loops per piece)</li>
+        <li>Growth Brain logging &mdash; every piece tracked with referral tag, geo, character, platform, format, and compliance outcome</li>
+        <li>Brand-kit token enforcement &mdash; zero visual drift from approved character and Lockly brand standards</li>
+      </ul>
+    </div>
+
+    <div class="deliverable-card" style="border-left-color:var(--engine-04)">
+      <div class="deliverable-id">SOW 4.3</div>
+      <h4>Multi-Platform Distribution System</h4>
+      <p>Automated publishing across all platforms with per-platform rules, geo-gating, peak-window scheduling, and credential security.</p>
+      <ul class="line-items">
+        <li>TikTok distribution &mdash; CTA in sticker/caption/bio only, AI disclosure per AIGC policy, 9:16 safe zones</li>
+        <li>Instagram distribution &mdash; Reels, Stories, Posts; link-in-bio CTAs, swipe-up on verified accounts</li>
+        <li>YouTube Shorts distribution &mdash; disclosure chips visible full duration, no minor-targeting</li>
+        <li>X/Twitter distribution &mdash; no guaranteed-win claims, no competitor naming, no restricted-geo tags</li>
+        <li>Community channel distribution &mdash; Discord and Telegram cross-cut with Engine 02</li>
+        <li>Per-character dedicated accounts on every platform &mdash; Lockly retains admin credentials on all</li>
+        <li>Geo-timezone peak-window scheduling per platform algorithm</li>
+        <li>Referral tag injection &mdash; every post includes tracked Lockly link (bio/caption where policy allows)</li>
+        <li>Retry logic &mdash; rate limit handling without human intervention</li>
+        <li>Geo-gating enforcement &mdash; restricted geos (US states, UK, regulated EU) never targeted</li>
+        <li>Credential security &mdash; platform credentials in operator environment only, never in codebase</li>
+        <li>Platform post_id roundtrip &mdash; every published piece linked back to Growth Brain for attribution</li>
+      </ul>
+    </div>
+
+    <div class="deliverable-card" style="border-left-color:var(--engine-04)">
+      <div class="deliverable-id">SOW 4.4</div>
+      <h4>LitrBull Community Activation</h4>
+      <p>Cross-brand content co-op leveraging LitrBull's established community to amplify Lockly's character content.</p>
+      <ul class="line-items">
+        <li>LitrBull partnership contract negotiation and execution</li>
+        <li>Content co-op playbook &mdash; which pieces LitrBull distributes, which Morpheus produces, attribution split</li>
+        <li>Lockly bonus code drops within LitrBull's Telegram community</li>
+        <li>Dedicated bridging character content &mdash; narrative connecting LitrBull and Lockly universes</li>
+        <li>Cross-promotion calendar &mdash; weekly featured character on LitrBull channels</li>
+        <li>Joint community events &mdash; tournaments, bonus drops, in-character AMAs</li>
+        <li>Dedicated sub-attribution tag for LitrBull-sourced player tracking</li>
+        <li>Both Lockly and LitrBull approval required before any deployment</li>
+        <li>Canon compliance verification &mdash; no cross-brand contamination</li>
+      </ul>
+    </div>
+
+    <div class="deliverable-card" style="border-left-color:var(--engine-04)">
+      <div class="deliverable-id">SOW 4.5</div>
+      <h4>UGC Amplification Loop</h4>
+      <p>Real player wins reformatted as character-voice content. Permission-gated at every step &mdash; no permission, no content ships.</p>
+      <ul class="line-items">
+        <li>Win detection &mdash; Engine 03 identifies significant player wins eligible for UGC</li>
+        <li>Permission flow &mdash; Lockly ops team presents permission form to player (form drafted by legal)</li>
+        <li>Permission provenance tracking &mdash; stored with opaque player_id + timestamp (hard compliance gate)</li>
+        <li>Character-voice reframing &mdash; pod writer converts win data into in-character story without revealing player identity</li>
+        <li>Full compliance pipeline for UGC &mdash; same 4-layer gate plus Layer 3 sub-check for permission provenance</li>
+        <li>UGC-specific tagging in Growth Brain (ugc=true) for separate performance tracking</li>
+        <li>Player identity protection &mdash; never exposed without specific per-piece permission</li>
+        <li>Lockly approval on each individual win before any content ships</li>
+      </ul>
+    </div>
+
+    <div class="deliverable-card" style="border-left-color:var(--engine-04)">
+      <div class="deliverable-id">SOW 4.6</div>
+      <h4>Content A/B Testing &amp; Optimization</h4>
+      <p>Systematic variant testing across every content dimension. Each variant individually compliance-cleared and tracked to NGR.</p>
+      <ul class="line-items">
+        <li>Weekly test matrix scaffolding per character &times; format</li>
+        <li>Hook copy testing &mdash; first 1.5 seconds of every video</li>
+        <li>Hook visual testing &mdash; cover frame / thumbnail variants</li>
+        <li>CTA copy and position testing</li>
+        <li>Caption length testing</li>
+        <li>Posting time testing within peak-window bands</li>
+        <li>Music bed and audio choice testing</li>
+        <li>Cover image style testing</li>
+        <li>Distinct referral tag sub-token per variant for attribution</li>
+        <li>Statistical significance computation per test</li>
+        <li>Winning variant feedback loop &mdash; results feed back into production prompt library</li>
+        <li>Monthly A/B optimization report delivered on 5th business day</li>
+        <li>Individual compliance clearance per variant (no group pass)</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- Compliance Gate -->
+  <div class="workflow-box">
+    <h4 style="margin-bottom:var(--s-4)">4-Layer Compliance Gate (Blocking)</h4>
+    <p style="font-size:0.9rem;color:var(--c-text-secondary);margin-bottom:var(--s-4)">Nothing ships until every layer clears. This is what keeps Lockly out of regulatory trouble.</p>
+    <div class="compliance-pipeline">
+      <div class="compliance-gate">Layer 1: Character Canon</div>
+      <div class="compliance-gate">Layer 2: Character Memory</div>
+      <div class="compliance-gate">Layer 3: Gambling Vertical</div>
+      <div class="compliance-gate">Layer 4: Operator Approval</div>
+    </div>
+    <p style="font-size:0.82rem;color:var(--c-text-tertiary);margin-top:var(--s-4);margin-bottom:0">
+      Layer 3 enforces: geo-gating, AI disclosure, no fabricated wins, no minimizing addiction, no targeting minors, no guaranteed-win language. Layer 4 adapts: Tier 1 (every stage reviewed) &rarr; Tier 2 (concept + final) &rarr; Tier 3 (autonomous with spot-check) as trust builds.
+    </p>
+  </div>
+
+  <!-- Operational Cadence -->
+  <div class="workflow-box">
+    <h4 style="margin-bottom:var(--s-4)">Production Pipeline Stages</h4>
+    <p style="font-size:0.9rem;color:var(--c-text-secondary);margin-bottom:var(--s-3)"><strong style="color:var(--c-text)">1. Ideation:</strong> Research-backed idea generation per character, geo, and platform. Each idea logged with a unique ID.</p>
+    <p style="font-size:0.9rem;color:var(--c-text-secondary);margin-bottom:var(--s-3)"><strong style="color:var(--c-text)">2. Scripting:</strong> Writer drafts in-character script with referral tag placement and compliance markers.</p>
+    <p style="font-size:0.9rem;color:var(--c-text-secondary);margin-bottom:var(--s-3)"><strong style="color:var(--c-text)">3. Visual &amp; Voice:</strong> AI-generated visuals matching character brand. Voice performance matching character cadence.</p>
+    <p style="font-size:0.9rem;color:var(--c-text-secondary);margin-bottom:var(--s-3)"><strong style="color:var(--c-text)">4. Editing:</strong> Assembly with compliance overlays, referral tag stamps, and platform-specific formatting.</p>
+    <p style="font-size:0.9rem;color:var(--c-text-secondary);margin-bottom:var(--s-3)"><strong style="color:var(--c-text)">5. Compliance:</strong> 4-layer gate. Pass &rarr; schedule. Fail &rarr; rework loop (average &le; 1.2 loops per piece).</p>
+    <p style="font-size:0.9rem;color:var(--c-text-secondary);margin:0"><strong style="color:var(--c-text)">6. Distribution:</strong> Posted at geo-optimal peak windows per platform algorithm. Every piece tracked in the Growth Brain.</p>
+  </div>
+
+  <!-- SLAs -->
+  <h3 style="margin-top:var(--s-6);margin-bottom:var(--s-4)">Execution SLAs</h3>
+  <div class="kpi-row">
+    <div class="kpi"><div class="kpi-value" style="color:var(--engine-04)">&le;48h</div><div class="kpi-label">Standard cycle time</div></div>
+    <div class="kpi"><div class="kpi-value" style="color:var(--engine-04)">&lt;1%</div><div class="kpi-label">Compliance hard-block</div></div>
+    <div class="kpi"><div class="kpi-value" style="color:var(--engine-04)">0</div><div class="kpi-label">Compliance false-negatives</div></div>
+    <div class="kpi"><div class="kpi-value" style="color:var(--engine-04)">&ge;99%</div><div class="kpi-label">Platform post success</div></div>
+  </div>
+</section>
+
+<hr class="section-divider" />
+
+<!-- S5 — ENGINE 02: COMMUNITY ORCHESTRATION -->
+<section id="engine-02" class="engine-section">
+  <div class="engine-header">
+    <span class="engine-number" style="background:rgba(200,74,255,0.15);color:var(--engine-02)">Engine 02</span>
+    <div>
+      <h2>Community Orchestration</h2>
+      <span class="engine-tag">SOW 2.1 &ndash; 2.6 &middot; 24/7 presence</span>
+    </div>
+  </div>
+
+  <p style="color:var(--c-text-secondary);max-width:800px">
+    Automated community presence across Discord, Telegram, and X driving ongoing acquisition and retention. All activity carries tracked Lockly referral links. Lockly approves community rules, bonus structures, and VIP alert thresholds. The community layer is where audiences compound into trust, and trust compounds into NGR.
+  </p>
+
+  <!-- Deliverables -->
+  <h3 style="margin-top:var(--s-7);margin-bottom:var(--s-4)">Deliverables &mdash; Line by Line</h3>
+  <div class="deliverable-grid" style="grid-template-columns:1fr">
+
+    <div class="deliverable-card" style="border-left-color:var(--engine-02)">
+      <div class="deliverable-id">SOW 2.1</div>
+      <h4>Automated Win Announcement System</h4>
+      <p>Sub-minute pipeline from back-office win detection to in-character community announcement. Real data only &mdash; never fabricated.</p>
+      <ul class="line-items">
+        <li>Lockly back-office trigger monitoring &mdash; configurable thresholds (single-hand win > $X, multiplier > Y&times;, tournament top-finish, withdrawal > $Z)</li>
+        <li>Threshold configuration &mdash; set weekly with Lockly ops, adjustable per game type</li>
+        <li>Character voice selection &mdash; analytics identifies the right character for each announcement</li>
+        <li>In-character announcement drafting by character community manager</li>
+        <li>Compliance clearance &mdash; privacy check + overlays on every embed</li>
+        <li>Multi-platform posting &mdash; Discord embed + Telegram card + optional X post</li>
+        <li>Branded embed templates (Discord and Telegram) from brand kit</li>
+        <li>Player identity protection &mdash; anonymized or hashed, never disclosed</li>
+        <li>All amounts sourced from Lockly back-office (zero fabrication, ever)</li>
+        <li>Growth Brain event logging for every announcement</li>
+        <li>Latency target: &le; 60 seconds from trigger to posted embed (p95)</li>
+      </ul>
+    </div>
+
+    <div class="deliverable-card" style="border-left-color:var(--engine-02)">
+      <div class="deliverable-id">SOW 2.2</div>
+      <h4>Daily Bonus Code Distribution</h4>
+      <p>Scheduled daily codes per character at geo-optimal peak hours. Each channel gets a unique tracked code &mdash; redemption data flows back to Engine 03.</p>
+      <ul class="line-items">
+        <li>Weekly batch intake from Lockly &mdash; codes with terms (wager requirement, expiry, min deposit, geo restrictions)</li>
+        <li>Code assignment to character &times; day &times; channel combination</li>
+        <li>Geo peak-hour scheduling per character timezone (BRT, CST, WAT, PHT)</li>
+        <li>Telegram bonus card posting (branded template from brand kit)</li>
+        <li>Discord #bonus-drops channel posting</li>
+        <li>Optional X post for high-profile codes</li>
+        <li>Each code tied to unique tracked referral link for attribution</li>
+        <li>Compliance clearance &mdash; geo-eligibility and terms accuracy verified before every post</li>
+        <li>Zero code leak to restricted geos</li>
+        <li>Zero terms mis-statement</li>
+        <li>Post within &plusmn;5 minutes of scheduled peak</li>
+        <li>1-hour post-drop sentiment monitoring</li>
+        <li>Redemption tracking via Lockly back-office integration</li>
+      </ul>
+    </div>
+
+    <div class="deliverable-card" style="border-left-color:var(--engine-02)">
+      <div class="deliverable-id">SOW 2.3</div>
+      <h4>Community Discovery &amp; Organic Growth</h4>
+      <p>Finding, vetting, joining, and becoming credible in external communities where potential players live. Expanding Lockly's organic reach beyond owned channels.</p>
+      <ul class="line-items">
+        <li>Candidate community identification &mdash; subreddits, Telegram channels, Discord servers, crypto/gambling/DeFi/HNW groups</li>
+        <li>Community vetting &mdash; rules compliance, gambling-content policy, mod team tone, geo overlap with target markets</li>
+        <li>Monthly community list review with Lockly &mdash; opt-in/opt-out per community, respected within 24h</li>
+        <li>Non-promotional engagement period (2&ndash;4 weeks) before any promotional activity</li>
+        <li>Reputation building through genuine community participation</li>
+        <li>Tracked referral link introduction where community rules permit</li>
+        <li>Sentiment monitoring toward each character in every joined community</li>
+        <li>Hard rules enforced: no spam, no rule-breaking, AI disclosure per platform, immediate pullout if community turns hostile</li>
+        <li>Brand safety monitoring across all active communities</li>
+      </ul>
+    </div>
+
+    <div class="deliverable-card" style="border-left-color:var(--engine-02)">
+      <div class="deliverable-id">SOW 2.4</div>
+      <h4>VIP Player Alert System</h4>
+      <p>Real-time alerts to Lockly's retention team when players cross defined thresholds. Morpheus detects and enriches; Lockly owns the player relationship.</p>
+      <ul class="line-items">
+        <li>Threshold monitoring via Engine 03 &mdash; cumulative deposit > $X, single-session net win > $Y, high-value source signup, reactivation after > Z days dormant</li>
+        <li>Context enrichment &mdash; source attribution, character-attributed flag, recent activity summary</li>
+        <li>Webhook delivery to Lockly ops (Slack channel or preferred tool)</li>
+        <li>Alert end-to-end latency target: &le; 2 minutes (p95)</li>
+        <li>Player identity protection &mdash; opaque player_id + aggregated context only</li>
+        <li>Lockly ops acknowledgment tracking (15-minute SLA &mdash; Lockly's commitment)</li>
+        <li>Alert fatigue prevention &mdash; thresholds tuned weekly based on volume and false-positive rate</li>
+        <li>Event logging to Growth Brain for VIP conversion tracking</li>
+        <li>Zero missed triggers target &mdash; every qualifying event fires an alert</li>
+      </ul>
+    </div>
+
+    <div class="deliverable-card" style="border-left-color:var(--engine-02)">
+      <div class="deliverable-id">SOW 2.5</div>
+      <h4>X/Twitter Content Pipeline</h4>
+      <p>Scheduled X presence per character &mdash; threads, posts, and in-character replies maintaining consistent voice and engagement.</p>
+      <ul class="line-items">
+        <li>X thread adaptations from longer scripts (per character voice)</li>
+        <li>Single-post scheduling per character at geo peak times</li>
+        <li>In-character reply management during active hours (median reply latency &le; 1h)</li>
+        <li>Content mix: 50% win clip reposts, 25% promotions, 25% community engagement</li>
+        <li>Minimum 3 posts/week per active X character</li>
+        <li>Compliance clearance on every post</li>
+        <li>Character voice consistency enforcement (BIBLE check)</li>
+        <li>Referral tag on every link</li>
+        <li>Weekly content calendar presented to Lockly for approval</li>
+        <li>Co-ownership with Engine 04 &mdash; content produced in pod, amplified through community layer</li>
+      </ul>
+    </div>
+
+    <div class="deliverable-card" style="border-left-color:var(--engine-02)">
+      <div class="deliverable-id">SOW 2.6</div>
+      <h4>Weekly Community Health Report</h4>
+      <p>Monday 09:00 BRT comprehensive community report. Engine 03 provides the data; Engine 02 provides the narrative.</p>
+      <ul class="line-items">
+        <li>Per-character sentiment analysis &mdash; 7-day delta with top positive/negative themes</li>
+        <li>Channel CCU &mdash; Discord concurrent users, Telegram group membership changes, X follower growth</li>
+        <li>Engagement metrics &mdash; reply counts, DM volume, win-pulse engagement rates</li>
+        <li>Referral click-through &mdash; bonus code redemptions, link clicks from community posts</li>
+        <li>Community discovery status &mdash; new communities joined, drop-outs, hostile flags</li>
+        <li>Qualitative narrative from community lead reflecting actual week state</li>
+        <li>Action items and escalations for Max + Lockly</li>
+        <li>Every metric traceable to a Growth Brain query</li>
+        <li>No raw PII in any report</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- Operational Cadence -->
+  <div class="workflow-box">
+    <h4 style="margin-bottom:var(--s-4)">3 Always-On Loops</h4>
+    <p style="font-size:0.9rem;color:var(--c-text-secondary);margin-bottom:var(--s-3)"><strong style="color:var(--c-text)">Win Pulse (real-time):</strong> Back-office trigger &rarr; character-voice announcement &rarr; Discord + Telegram + X &rarr; Growth Brain event logged. Target: &le; 60 seconds trigger-to-post.</p>
+    <p style="font-size:0.9rem;color:var(--c-text-secondary);margin-bottom:var(--s-3)"><strong style="color:var(--c-text)">Bonus Cycle (daily):</strong> Lockly supplies codes weekly &rarr; assigned to character + geo + channel &rarr; posted at peak hours &rarr; redemption tracked &rarr; 1-hour post-drop sentiment check.</p>
+    <p style="font-size:0.9rem;color:var(--c-text-secondary);margin:0"><strong style="color:var(--c-text)">Community Growth (continuous):</strong> Discover new communities &rarr; vet for brand safety + rules compliance &rarr; join and engage non-promotionally &rarr; build reputation &rarr; introduce referral links where permitted &rarr; monitor sentiment.</p>
+  </div>
+
+  <!-- SLAs -->
+  <h3 style="margin-top:var(--s-6);margin-bottom:var(--s-4)">Execution SLAs</h3>
+  <div class="kpi-row">
+    <div class="kpi"><div class="kpi-value" style="color:var(--engine-02)">&le;60s</div><div class="kpi-label">Win-pulse trigger to post</div></div>
+    <div class="kpi"><div class="kpi-value" style="color:var(--engine-02)">0</div><div class="kpi-label">Community rule violations</div></div>
+    <div class="kpi"><div class="kpi-value" style="color:var(--engine-02)">&le;2min</div><div class="kpi-label">VIP alert end-to-end</div></div>
+    <div class="kpi"><div class="kpi-value" style="color:var(--engine-02)">100%</div><div class="kpi-label">Weekly health report on-time</div></div>
+  </div>
+</section>
+
+<hr class="section-divider" />
+
+<!-- S6 — ENGINE 03: KPI & ANALYTICS OS -->
+<section id="engine-03" class="engine-section">
+  <div class="engine-header">
+    <span class="engine-number" style="background:rgba(74,158,255,0.15);color:var(--engine-03)">Engine 03</span>
+    <div>
+      <h2>KPI &amp; Analytics Operating System</h2>
+      <span class="engine-tag">SOW 3.1 &ndash; 3.6 &middot; The measurement spine</span>
+    </div>
+  </div>
+
+  <p style="color:var(--c-text-secondary);max-width:800px">
+    The intelligence layer connecting all four engines directly to Lockly's back office. All reports from live data &mdash; no estimates, no manual aggregation. Both parties see identical source data at all times. Every dollar of player activity is traced from first click to lifetime NGR.
+  </p>
+
+  <!-- Deliverables -->
+  <h3 style="margin-top:var(--s-7);margin-bottom:var(--s-4)">Deliverables &mdash; Line by Line</h3>
+  <div class="deliverable-grid" style="grid-template-columns:1fr">
+
+    <div class="deliverable-card" style="border-left-color:var(--engine-03)">
+      <div class="deliverable-id">SOW 3.1</div>
+      <h4>Attribution Configuration</h4>
+      <p>Integration layer joining every outbound Morpheus referral tag to Lockly's back-office player data. The foundation of the entire engagement &mdash; if attribution breaks, revenue capture is zero.</p>
+      <ul class="line-items">
+        <li>Referral tag architecture design &mdash; one unique tag per channel, character, platform, and campaign</li>
+        <li>Sub-attribution tag system for Morpheus-recruited affiliate partners (per SOW 1.3)</li>
+        <li>Lockly back-office integration &mdash; read-only API or DB view returning referral_tag, player_id, signup, deposit, wagering, NGR</li>
+        <li>15-minute ingest cadence for active posts, 1-hour for older content</li>
+        <li>Nightly full data reconciliation across all active tags</li>
+        <li>Orphan rate monitoring and resolution (target: &lt;1% clicks with no resolvable tag)</li>
+        <li>End-to-end latency monitoring &mdash; click to Growth Brain row in under 1 hour</li>
+        <li>Sub-attribution rollup verification &mdash; affiliate-recruited players correctly traced to Morpheus parent tag</li>
+        <li>Privacy enforcement &mdash; no player PII (name, email, address) ever written to Morpheus systems, only opaque player_id + NGR</li>
+        <li>Both-party accuracy verification before any distribution activity begins</li>
+      </ul>
+    </div>
+
+    <div class="deliverable-card" style="border-left-color:var(--engine-03)">
+      <div class="deliverable-id">SOW 3.2</div>
+      <h4>Lockly Growth Brain</h4>
+      <p>Persistent AI knowledge base &mdash; the single canonical store that every engine reads from and writes to. Natural-language queryable against live data.</p>
+      <ul class="line-items">
+        <li>14-table structured memory store design and build (ideas, posts, post_visuals, post_voice, compliance_log, post_distributions, post_metrics, attributions, attribution_rollups, attribution_orphans, payouts, compliance_incidents, research_notes, skill_invocations)</li>
+        <li>PostgreSQL or managed equivalent for structured tables</li>
+        <li>Object storage (S3/R2) for content artifacts &mdash; scripts, visuals, voice takes, final cuts</li>
+        <li>Time-series engine for post-level and platform-level metrics</li>
+        <li>Per-character long-term memory store (Chroma vector DB)</li>
+        <li>Natural-language query interface &mdash; &ldquo;What is our blended NGR from Telegram-attributed players this month?&rdquo; returns actual figures</li>
+        <li>End-to-end audit trace for any single post_id across the full pipeline</li>
+        <li>99.0% query response uptime commitment</li>
+        <li>Automated backup + point-in-time restore within 24-hour window</li>
+        <li>Schema versioning and migration management</li>
+      </ul>
+    </div>
+
+    <div class="deliverable-card" style="border-left-color:var(--engine-03)">
+      <div class="deliverable-id">SOW 3.3</div>
+      <h4>Daily Growth Briefing</h4>
+      <p>Fixed-format morning report delivered by 06:00 BRT. Designed for mobile consumption &mdash; one glance to know the state of the machine.</p>
+      <ul class="line-items">
+        <li>Branded HTML email template design and build (brand-kit compliant)</li>
+        <li>Hero KPI &mdash; new-players-24h with +/&minus; delta vs. 7-day rolling average</li>
+        <li>KPI grid (3 tiles): new players, top geo by signups, top character by engagement</li>
+        <li>Auto-generated narrative summary (2&ndash;3 sentences identifying the day's pattern)</li>
+        <li>Top post identification &mdash; single post_id that drove the most NGR in prior 24h</li>
+        <li>Lowlight alerts &mdash; SLA slips, compliance kick-back spikes, attribution anomalies</li>
+        <li>One specific actionable priority item for the operator</li>
+        <li>Mobile-optimized rendering (primary device at 06:00)</li>
+        <li>Automated delivery to Max, Nick, and Lockly ops contact</li>
+        <li>All metrics verified fresh per Growth Brain freshness commitments</li>
+      </ul>
+    </div>
+
+    <div class="deliverable-card" style="border-left-color:var(--engine-03)">
+      <div class="deliverable-id">SOW 3.4</div>
+      <h4>Engine Scorecards</h4>
+      <p>Weekly per-engine performance report delivered Monday 10:00 BRT. Four scorecards, readable in under 15 minutes total.</p>
+      <ul class="line-items">
+        <li>Engine 01 scorecard: new affiliate partners, NGR contribution, pipeline conversion rates</li>
+        <li>Engine 02 scorecard: community CCU, referral clicks, bonus code redemption, sentiment</li>
+        <li>Engine 03 scorecard: brief on-time rate, attribution orphan rate, data uptime</li>
+        <li>Engine 04 scorecard: pieces published, compliance kick-back rate, attributed FTDs from content</li>
+        <li>SLA hit rate calculation per engine against commitments</li>
+        <li>Rework loop tracking for content engines (average loops per piece)</li>
+        <li>Approval tier distribution tracking (T1/T2/T3 per character-format combo)</li>
+        <li>Notable wins and lowlights per engine</li>
+        <li>Explicit promotion/demotion recommendations (yes/no per combo)</li>
+        <li>Multi-section HTML report auto-generation from Growth Brain data</li>
+      </ul>
+    </div>
+
+    <div class="deliverable-card" style="border-left-color:var(--engine-03)">
+      <div class="deliverable-id">SOW 3.5</div>
+      <h4>Geo Performance Layer</h4>
+      <p>Weekly cross-cutting geo view delivered Wednesday 09:00 BRT. Separate cadence from Monday scorecards so operator has time to act on Monday findings first.</p>
+      <ul class="line-items">
+        <li>Per-geo cohort tables for Brazil, Mexico, Nigeria, Philippines (+ any Lockly additions)</li>
+        <li>New player and active player counts per geo</li>
+        <li>Retention metrics per geo (D7 and D30)</li>
+        <li>NGR and CAC proxy per geo (Morpheus content spend per signup)</li>
+        <li>Compliance kick-back count per geo</li>
+        <li>Geo regulatory signal monitoring &mdash; platform shifts, competitor moves, local events (updated within 48h)</li>
+        <li>Top 3 posts per geo ranked by NGR contribution</li>
+        <li>Localization health check &mdash; per-geo language consistency verification against posted content</li>
+        <li>Reallocation recommendation &mdash; which geo to lean into, which to pull back from</li>
+        <li>Coverage guarantee: every target geo reported regardless of current volume</li>
+      </ul>
+    </div>
+
+    <div class="deliverable-card" style="border-left-color:var(--engine-03)">
+      <div class="deliverable-id">SOW 3.6</div>
+      <h4>Monthly Board Report</h4>
+      <p>Investor-grade report delivered on the 3rd business day of each month. Presentation-ready for Lockly's board.</p>
+      <ul class="line-items">
+        <li>Cover page with venture identity and board-safe stamp</li>
+        <li>Growth scoreboard &mdash; progress tracking against shared North Star player targets</li>
+        <li>Full KPI summary: players, NGR, engagement, compliance posture</li>
+        <li>Milestone tracking: shipped, slipped, and next priorities</li>
+        <li>Strategic narrative &mdash; single most important takeaway (2&ndash;3 paragraphs)</li>
+        <li>Next-month priorities in ranked 2-column grid</li>
+        <li>Risk register summary &mdash; anonymized and scrubbed for board-safe sharing</li>
+        <li>Board-safety scrubber pass &mdash; zero pricing leaks, zero competitor names, zero internal delegation language</li>
+        <li>Nick personal review and sign-off before delivery</li>
+        <li>PDF export for print distribution</li>
+        <li>Every numeric claim traceable to a specific Growth Brain query</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- Operational Cadence -->
+  <div class="workflow-box">
+    <h4 style="margin-bottom:var(--s-4)">Operational Cadence</h4>
+    <p style="font-size:0.9rem;color:var(--c-text-secondary);margin-bottom:var(--s-3)"><strong style="color:var(--c-text)">Daily:</strong> Growth briefing delivered by 06:00 BRT. Attribution data ingested every 15 minutes for active posts, hourly for older content, with nightly full reconciliation.</p>
+    <p style="font-size:0.9rem;color:var(--c-text-secondary);margin-bottom:var(--s-3)"><strong style="color:var(--c-text)">Weekly:</strong> Engine scorecards delivered Monday 10:00 BRT. Geo performance layer delivered Wednesday 09:00 BRT. Separate cadence so the operator has time to act on Monday findings before the geo layer arrives.</p>
+    <p style="font-size:0.9rem;color:var(--c-text-secondary);margin:0"><strong style="color:var(--c-text)">Monthly:</strong> Board report delivered on the 3rd business day. Scrubbed for board-safety. Every numeric claim traces to a Growth Brain query.</p>
+  </div>
+
+  <!-- SLAs -->
+  <h3 style="margin-top:var(--s-6);margin-bottom:var(--s-4)">Execution SLAs</h3>
+  <div class="kpi-row">
+    <div class="kpi"><div class="kpi-value" style="color:var(--engine-03)">99.5%</div><div class="kpi-label">Daily brief on-time</div></div>
+    <div class="kpi"><div class="kpi-value" style="color:var(--engine-03)">&lt;1%</div><div class="kpi-label">Attribution orphan rate</div></div>
+    <div class="kpi"><div class="kpi-value" style="color:var(--engine-03)">100%</div><div class="kpi-label">Monday scorecard delivery</div></div>
+    <div class="kpi"><div class="kpi-value" style="color:var(--engine-03)">100%</div><div class="kpi-label">Board report by 3rd biz day</div></div>
+  </div>
+</section>
+
+<!-- S7 — HOW IT ALL WORKS TOGETHER -->
+<section id="orchestration" class="section">
+  <p class="eyebrow">System Architecture</p>
+  <h2>How It All Works Together</h2>
+  <p style="color:var(--c-text-secondary);max-width:800px;margin-top:var(--s-5)">
+    These aren't four separate services. They're one interconnected system where every engine feeds every other engine. Data flows in closed loops &mdash; content produces attribution data, attribution data optimizes content, community amplifies everything, and analytics measures it all.
+  </p>
+
+  <div class="flow-grid">
+    <div class="flow-card" style="border-top:3px solid var(--engine-04)">
+      <h4 style="color:var(--engine-04)">Content &rarr; Attribution</h4>
+      <p>Engine 04 produces content across all 7 characters and 5 platforms. Every piece carries a unique referral tag. Engine 03 tracks each tag from click &rarr; signup &rarr; deposit &rarr; wagering &rarr; NGR.</p>
+    </div>
+    <div class="flow-card" style="border-top:3px solid var(--engine-01)">
+      <h4 style="color:var(--engine-01)">Affiliates &rarr; Attribution</h4>
+      <p>Engine 01 recruits partners, each assigned a unique sub-attribution tag. Every player from every affiliate is tracked in Engine 03 with the same end-to-end attribution chain.</p>
+    </div>
+    <div class="flow-card" style="border-top:3px solid var(--engine-02)">
+      <h4 style="color:var(--engine-02)">Community &rarr; Attribution</h4>
+      <p>Engine 02 distributes bonus codes and referral links through Discord, Telegram, and X. Each channel carries its own tracked tag. Engine 03 measures which communities drive real deposits.</p>
+    </div>
+    <div class="flow-card" style="border-top:3px solid var(--engine-03)">
+      <h4 style="color:var(--engine-03)">Analytics &rarr; Optimization</h4>
+      <p>Engine 03 feeds performance data back to all engines: content A/B optimization (Engine 04), affiliate partner scoring (Engine 01), community health metrics (Engine 02). The system gets smarter every day.</p>
+    </div>
+    <div class="flow-card" style="border-top:3px solid var(--c-win)">
+      <h4 style="color:var(--c-win)">UGC Amplification Loop</h4>
+      <p>Engine 03 detects significant wins &rarr; Engine 02 announces in real-time &rarr; Engine 04 produces character-voice content from it &rarr; distributed across all platforms &rarr; Engine 03 tracks the attribution. One win becomes content that drives more wins.</p>
+    </div>
+    <div class="flow-card" style="border-top:3px solid var(--c-warning)">
+      <h4 style="color:var(--c-warning)">Compliance Across All Engines</h4>
+      <p>The 4-layer compliance gate spans Engine 04 content production and Engine 02 community posts. Nothing reaches a player without clearing character canon, memory consistency, gambling vertical rules, and operator approval.</p>
+    </div>
+  </div>
+
+  <!-- Dedicated Operator -->
+  <div class="deliverable-card" style="border-left-color:var(--c-hot);margin-top:var(--s-6)">
+    <div class="deliverable-id">SOW 25</div>
+    <h4>Your Dedicated Operator</h4>
+    <p>One person runs this entire system daily. Your single point of contact for every question, every approval, and every report.</p>
+    <ul class="line-items">
+      <li><strong style="color:var(--c-text)">Morning:</strong> Review daily growth briefing &rarr; prioritize action items &rarr; clear approval queue</li>
+      <li><strong style="color:var(--c-text)">Mid-day:</strong> Content pipeline review &rarr; compliance queue &rarr; affiliate pipeline management</li>
+      <li><strong style="color:var(--c-text)">Afternoon:</strong> Community monitoring &rarr; anomaly response &rarr; next-day content staging</li>
+      <li><strong style="color:var(--c-text)">Weekly:</strong> Engine scorecard delivery &rarr; alignment call with Lockly &rarr; geo performance review</li>
+      <li><strong style="color:var(--c-text)">Monthly:</strong> Board report compilation &rarr; Nick review &rarr; strategy adjustment &rarr; A/B test results integration</li>
+      <li>Supervising autonomous engines, not running them manually &mdash; AI does the work, operator ensures quality</li>
+      <li>Named human contact for Lockly &mdash; same person every day, full context, no handoffs</li>
+      <li>Escalation path: Operator &rarr; Max (systems) &rarr; Nick (strategy/client)</li>
+    </ul>
+  </div>
+</section>
+
+<hr class="section-divider" />
+
+<!-- S8 — THE VALUE -->
+<section id="value" class="section">
+  <p class="eyebrow">Investment</p>
+  <h2>The Value</h2>
+
+  <p style="color:var(--c-text-secondary);max-width:800px;margin-top:var(--s-5)">
+    The scope of work described above &mdash; 4 engines, 25 deliverables, dedicated operator, 7 AI character brands, 5-platform distribution, full end-to-end attribution, 4-layer compliance architecture, daily/weekly/monthly reporting &mdash; represents an operational capability that would require 8&ndash;12 specialized hires at $600K&ndash;$1.2M/year to replicate, plus months before first output.
+  </p>
+
+  <!-- ROI ANALYSIS -->
+  <div style="margin-top:var(--s-8)">
+    <h3 style="text-align:center;margin-bottom:var(--s-3)">The Numbers Behind the No-Brainer</h3>
+    <p style="color:var(--c-text-secondary);text-align:center;max-width:700px;margin:0 auto var(--s-6)">
+      Industry benchmarks, conservative projections, and three ways to see why the math works overwhelmingly in Lockly's favor.
+    </p>
+  </div>
+
+  <!-- 1. Industry Benchmarks -->
+  <div class="workflow-box" style="margin-top:var(--s-5)">
+    <h4 style="margin-bottom:var(--s-4);color:var(--c-cool)">Industry Benchmarks &mdash; Crypto Casino Economics</h4>
+    <p style="font-size:0.88rem;color:var(--c-text-secondary);margin-bottom:var(--s-4)">
+      These are published industry averages for crypto-native casino platforms. Lockly&rsquo;s specific numbers may differ &mdash; we use these as the conservative baseline for projections below.
+    </p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--s-4)">
+      <div style="text-align:center;padding:var(--s-4);background:var(--c-bg);border-radius:var(--r-md);border:1px solid var(--c-border)">
+        <div style="font-family:var(--ff-display);font-weight:900;font-size:1.6rem;color:var(--c-win)">$250</div>
+        <div style="font-family:var(--ff-mono);font-size:0.72rem;color:var(--c-text-tertiary);margin-top:var(--s-1)">Monthly NGR / Active Player</div>
+        <div style="font-size:0.78rem;color:var(--c-text-secondary);margin-top:var(--s-2)">Conservative estimate. Industry average is $350&ndash;$500/mo for crypto casinos.</div>
+      </div>
+      <div style="text-align:center;padding:var(--s-4);background:var(--c-bg);border-radius:var(--r-md);border:1px solid var(--c-border)">
+        <div style="font-family:var(--ff-display);font-weight:900;font-size:1.6rem;color:var(--c-win)">$890</div>
+        <div style="font-family:var(--ff-mono);font-size:0.72rem;color:var(--c-text-tertiary);margin-top:var(--s-1)">Average Player LTV</div>
+        <div style="font-size:0.78rem;color:var(--c-text-secondary);margin-top:var(--s-2)">Lifetime value across crypto casino sector. Top operators exceed $1,500.</div>
+      </div>
+      <div style="text-align:center;padding:var(--s-4);background:var(--c-bg);border-radius:var(--r-md);border:1px solid var(--c-border)">
+        <div style="font-family:var(--ff-display);font-weight:900;font-size:1.6rem;color:var(--c-win)">$125</div>
+        <div style="font-family:var(--ff-mono);font-size:0.72rem;color:var(--c-text-tertiary);margin-top:var(--s-1)">Average CAC</div>
+        <div style="font-size:0.78rem;color:var(--c-text-secondary);margin-top:var(--s-2)">Customer acquisition cost. Affiliate-driven CAC runs 25&ndash;40% lower than paid media.</div>
+      </div>
+      <div style="text-align:center;padding:var(--s-4);background:var(--c-bg);border-radius:var(--r-md);border:1px solid var(--c-border)">
+        <div style="font-family:var(--ff-display);font-weight:900;font-size:1.6rem;color:var(--c-win)">40%</div>
+        <div style="font-family:var(--ff-mono);font-size:0.72rem;color:var(--c-text-tertiary);margin-top:var(--s-1)">New Signups via Affiliates</div>
+        <div style="font-size:0.78rem;color:var(--c-text-secondary);margin-top:var(--s-2)">Industry average. Content-driven affiliate programs outperform paid media 3:1 on retention.</div>
+      </div>
+    </div>
+    <p style="font-size:0.76rem;color:var(--c-text-tertiary);margin-top:var(--s-3);font-style:italic">
+      Sources: H2 Gambling Capital, SOFTSWISS 2025 Report, Coinbet Research, AffPapa Industry Surveys. Crypto gambling sector projected at $65B+ by 2026 (15% CAGR).
+    </p>
+  </div>
+
+  <!-- 2. Breakeven Analysis -->
+  <div class="workflow-box" style="margin-top:var(--s-5)">
+    <h4 style="margin-bottom:var(--s-4);color:var(--c-hot)">Breakeven &mdash; How Few Players It Takes</h4>
+    <p style="font-size:0.88rem;color:var(--c-text-secondary);margin-bottom:var(--s-4)">
+      At $250/month NGR per active player, Lockly recoups the <strong style="color:var(--c-text)">entire monthly retainer</strong> with just 60 attributed players. The build fee pays for itself the moment you pass 160 cumulative players.
+    </p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--s-4)">
+      <div style="padding:var(--s-5);background:var(--c-bg);border-radius:var(--r-md);border:1px solid var(--c-border);text-align:center">
+        <div style="font-family:var(--ff-display);font-weight:900;font-size:2.4rem;color:var(--c-hot)">60</div>
+        <div style="font-family:var(--ff-mono);font-size:0.78rem;color:var(--c-text-tertiary);margin-top:var(--s-1)">Players to Cover Retainer</div>
+        <p style="font-size:0.82rem;color:var(--c-text-secondary);margin-top:var(--s-3)">60 active players &times; $250 NGR = $15,000/mo.<br>Retainer paid. Every player beyond 60 is pure upside.</p>
+      </div>
+      <div style="padding:var(--s-5);background:var(--c-bg);border-radius:var(--r-md);border:1px solid var(--c-border);text-align:center">
+        <div style="font-family:var(--ff-display);font-weight:900;font-size:2.4rem;color:var(--c-hot)">160</div>
+        <div style="font-family:var(--ff-mono);font-size:0.78rem;color:var(--c-text-tertiary);margin-top:var(--s-1)">Players to Cover Build Fee</div>
+        <p style="font-size:0.82rem;color:var(--c-text-secondary);margin-top:var(--s-3)">$40K build &divide; $250 NGR = 160 player-months.<br>Even 160 players in a single month clears the entire build investment.</p>
+      </div>
+      <div style="padding:var(--s-5);background:var(--c-bg);border-radius:var(--r-md);border:1px solid var(--c-border);text-align:center">
+        <div style="font-family:var(--ff-display);font-weight:900;font-size:2.4rem;color:var(--c-win)">7:1</div>
+        <div style="font-family:var(--ff-mono);font-size:0.78rem;color:var(--c-text-tertiary);margin-top:var(--s-1)">LTV-to-CAC at 500 Players</div>
+        <p style="font-size:0.82rem;color:var(--c-text-secondary);margin-top:var(--s-3)">$890 LTV &divide; $125 CAC = 7.1&times; return per player.<br>Industry healthy ratio is 3:1. This system targets nearly 2.5&times; the benchmark.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Revenue Projection Table (Conservative) -->
+  <div class="workflow-box" style="margin-top:var(--s-5)">
+    <h4 style="margin-bottom:var(--s-4)">Conservative Revenue Projections</h4>
+    <p style="font-size:0.88rem;color:var(--c-text-secondary);margin-bottom:var(--s-4)">
+      Using $250/month per player (bottom of the range) and conservative player acquisition rates.
+      These projections assume <strong style="color:var(--c-text)">organic and affiliate-driven growth only</strong> &mdash; no paid advertising.
+    </p>
+    <table class="sow-table">
+      <thead>
+        <tr><th>Active Attributed Players</th><th>Monthly NGR to Lockly</th><th>Annual NGR</th><th>Net After Retainer</th><th>ROI on Total Annual Cost</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>60 players</td>
+          <td>$15,000</td>
+          <td>$180,000</td>
+          <td style="color:var(--c-text-secondary)">$0 (breakeven)</td>
+          <td style="color:var(--c-text-secondary)">&mdash;</td>
+        </tr>
+        <tr>
+          <td>100 players</td>
+          <td>$25,000</td>
+          <td>$300,000</td>
+          <td style="color:var(--c-win)">+$80,000</td>
+          <td style="color:var(--c-win)">36% net return</td>
+        </tr>
+        <tr>
+          <td>250 players</td>
+          <td>$62,500</td>
+          <td>$750,000</td>
+          <td style="color:var(--c-win)">+$530,000</td>
+          <td style="color:var(--c-win)">241%</td>
+        </tr>
+        <tr style="background:rgba(0,229,200,0.06)">
+          <td><strong style="color:var(--c-text)">500 players</strong></td>
+          <td><strong style="color:var(--c-text)">$125,000</strong></td>
+          <td><strong style="color:var(--c-text)">$1,500,000</strong></td>
+          <td><strong style="color:var(--c-win)">+$1,280,000</strong></td>
+          <td><strong style="color:var(--c-win)">582%</strong></td>
+        </tr>
+        <tr>
+          <td>1,000 players</td>
+          <td>$250,000</td>
+          <td>$3,000,000</td>
+          <td style="color:var(--c-win)">+$2,780,000</td>
+          <td style="color:var(--c-win)">1,264%</td>
+        </tr>
+        <tr>
+          <td>2,500 players</td>
+          <td>$625,000</td>
+          <td>$7,500,000</td>
+          <td style="color:var(--c-win)">+$7,280,000</td>
+          <td style="color:var(--c-win)">3,309%</td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="font-size:0.82rem;color:var(--c-text-tertiary);margin:var(--s-3) 0 0">
+      Total annual cost = $40K build + ($15K &times; 12) = $220K. Net return = Annual NGR minus $220K. Lockly keeps 100% of attributed revenue &mdash; flat fee, no rev share.<br>
+      At just 100 active attributed players, Lockly generates <strong style="color:var(--c-text)">$300K in NGR on a $220K investment</strong>. Every player beyond 100 is accelerating upside.
+    </p>
+  </div>
+
+  <!-- 4. Cost to Build Internally -->
+  <div class="workflow-box" style="margin-top:var(--s-5)">
+    <h4 style="margin-bottom:var(--s-4);color:var(--c-cool)">What This Costs to Build Internally</h4>
+    <p style="font-size:0.88rem;color:var(--c-text-secondary);margin-bottom:var(--s-4)">
+      To replicate the 4-engine scope described above, Lockly would need to hire, train, and manage the following team:
+    </p>
+    <table class="sow-table">
+      <thead>
+        <tr><th>Role</th><th>Covers</th><th>Annual Salary</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Head of Growth / Marketing Director</td><td>Strategy, engine coordination, reporting</td><td>$140,000&ndash;$180,000</td></tr>
+        <tr><td>Affiliate Manager</td><td>SOW 1.1&ndash;1.6 (Engine 01)</td><td>$85,000&ndash;$120,000</td></tr>
+        <tr><td>Content Strategist</td><td>Character storylines, editorial calendar</td><td>$80,000&ndash;$110,000</td></tr>
+        <tr><td>Video Producer (AI/traditional)</td><td>SOW 4.2 production pipeline</td><td>$70,000&ndash;$100,000</td></tr>
+        <tr><td>Social Media Manager</td><td>5-platform distribution, scheduling</td><td>$60,000&ndash;$85,000</td></tr>
+        <tr><td>Community Manager</td><td>SOW 2.1&ndash;2.6 (Engine 02)</td><td>$55,000&ndash;$80,000</td></tr>
+        <tr><td>Data / Analytics Engineer</td><td>Attribution, Growth Brain, dashboards</td><td>$120,000&ndash;$160,000</td></tr>
+        <tr><td>Compliance Specialist (Gambling)</td><td>4-layer gate, geo-gating, disclosure</td><td>$90,000&ndash;$130,000</td></tr>
+        <tr><td>Graphic Designer</td><td>Character visuals, thumbnails, social cards</td><td>$55,000&ndash;$80,000</td></tr>
+        <tr><td>Copywriter (Multilingual)</td><td>LATAM/Africa/SEA localization</td><td>$60,000&ndash;$90,000</td></tr>
+      </tbody>
+      <tfoot>
+        <tr style="border-top:2px solid var(--c-border)">
+          <td colspan="2"><strong style="color:var(--c-text)">Total &mdash; 10 specialized hires</strong></td>
+          <td><strong style="color:var(--c-hot)">$815,000&ndash;$1,135,000/yr</strong></td>
+        </tr>
+      </tfoot>
+    </table>
+    <p style="font-size:0.88rem;color:var(--c-text-secondary);margin-top:var(--s-4)">
+      That&rsquo;s <strong style="color:var(--c-text)">$815K&ndash;$1.14M per year</strong> in salary alone &mdash; before recruiting costs, benefits, management overhead, software licenses, and the time it takes to build the systems these people would operate.
+    </p>
+    <p style="font-size:0.88rem;color:var(--c-text-secondary);margin-top:var(--s-3)">
+      Morpheus delivers the equivalent operational output for <strong style="color:var(--c-win)">$220K Year 1</strong> &mdash; a <strong style="color:var(--c-win)">73&ndash;81% savings</strong> versus hiring internally.
+    </p>
+  </div>
+
+  <!-- 5. Time to Build Internally -->
+  <div class="workflow-box" style="margin-top:var(--s-5)">
+    <h4 style="margin-bottom:var(--s-4);color:var(--c-hot)">The Time Cost of Doing It Yourself</h4>
+    <p style="font-size:0.88rem;color:var(--c-text-secondary);margin-bottom:var(--s-3)">
+      Even with unlimited budget, building this operation from scratch takes significant time:
+    </p>
+    <ul style="list-style:none;padding:0;margin:0;font-size:0.88rem;color:var(--c-text-secondary)">
+      <li style="padding:var(--s-2) 0 var(--s-2) var(--s-5);position:relative;border-bottom:1px solid rgba(35,42,58,0.5)">
+        <span style="position:absolute;left:0;color:var(--c-text-tertiary);font-family:var(--ff-mono);font-weight:600">&rsaquo;</span>
+        <strong style="color:var(--c-text)">Recruiting 10 specialized roles:</strong> 3&ndash;6 months (gambling compliance + multilingual copywriting are hard hires)
+      </li>
+      <li style="padding:var(--s-2) 0 var(--s-2) var(--s-5);position:relative;border-bottom:1px solid rgba(35,42,58,0.5)">
+        <span style="position:absolute;left:0;color:var(--c-text-tertiary);font-family:var(--ff-mono);font-weight:600">&rsaquo;</span>
+        <strong style="color:var(--c-text)">Building attribution + analytics infrastructure:</strong> 2&ndash;4 months of engineering
+      </li>
+      <li style="padding:var(--s-2) 0 var(--s-2) var(--s-5);position:relative;border-bottom:1px solid rgba(35,42,58,0.5)">
+        <span style="position:absolute;left:0;color:var(--c-text-tertiary);font-family:var(--ff-mono);font-weight:600">&rsaquo;</span>
+        <strong style="color:var(--c-text)">Developing 7 character brands with consistent voice and visuals:</strong> 2&ndash;3 months
+      </li>
+      <li style="padding:var(--s-2) 0 var(--s-2) var(--s-5);position:relative;border-bottom:1px solid rgba(35,42,58,0.5)">
+        <span style="position:absolute;left:0;color:var(--c-text-tertiary);font-family:var(--ff-mono);font-weight:600">&rsaquo;</span>
+        <strong style="color:var(--c-text)">Building compliance architecture for 3 geos:</strong> 1&ndash;3 months of legal + engineering
+      </li>
+      <li style="padding:var(--s-2) 0 var(--s-2) var(--s-5);position:relative">
+        <span style="position:absolute;left:0;color:var(--c-text-tertiary);font-family:var(--ff-mono);font-weight:600">&rsaquo;</span>
+        <strong style="color:var(--c-text)">Establishing affiliate network from zero:</strong> 4&ndash;8 months to sign, vet, and optimize partners
+      </li>
+    </ul>
+    <p style="font-size:0.88rem;color:var(--c-text-secondary);margin-top:var(--s-4)">
+      Realistically, <strong style="color:var(--c-text)">6&ndash;12 months before first attributed player</strong> via the internal route. Every month of delay at 250 potential players is <strong style="color:var(--c-hot)">$62,500 in NGR left on the table</strong>.
+    </p>
+  </div>
+
+  <!-- 6. The Triple Punch Summary -->
+  <div style="margin-top:var(--s-7);padding:var(--s-6);background:linear-gradient(135deg,rgba(0,229,200,0.05),rgba(74,158,255,0.05));border:1px solid var(--c-border);border-radius:var(--r-lg)">
+    <h4 style="text-align:center;margin-bottom:var(--s-5)">Three Reasons This Is a No-Brainer</h4>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--s-5)">
+      <div style="text-align:center">
+        <div style="font-family:var(--ff-display);font-weight:900;font-size:1.4rem;color:var(--c-win);margin-bottom:var(--s-2)">Revenue Upside</div>
+        <p style="font-size:0.88rem;color:var(--c-text-secondary)">At just 250 active players, Lockly generates <strong style="color:var(--c-text)">$750K/year in NGR</strong> on a $220K investment. At 500, it's $1.5M. At 1,000 it's $3M. The ceiling is the market &mdash; crypto gambling is a $65B sector growing 15% annually.</p>
+      </div>
+      <div style="text-align:center">
+        <div style="font-family:var(--ff-display);font-weight:900;font-size:1.4rem;color:var(--c-cool);margin-bottom:var(--s-2)">Cost Savings</div>
+        <p style="font-size:0.88rem;color:var(--c-text-secondary)">Replicating this scope internally requires 10 specialized hires at <strong style="color:var(--c-text)">$815K&ndash;$1.14M/year</strong>. Morpheus delivers the same operational output for $220K &mdash; saving <strong style="color:var(--c-text)">73&ndash;81%</strong> from Day 1.</p>
+      </div>
+      <div style="text-align:center">
+        <div style="font-family:var(--ff-display);font-weight:900;font-size:1.4rem;color:var(--c-hot);margin-bottom:var(--s-2)">Speed to Market</div>
+        <p style="font-size:0.88rem;color:var(--c-text-secondary)">Internal build = 6&ndash;12 months before first output. Every month of delay at 250 potential players = <strong style="color:var(--c-text)">$62,500 in lost NGR</strong>. Morpheus deploys a fully operational machine with systems already built and proven.</p>
+      </div>
+    </div>
+    <p style="text-align:center;margin-top:var(--s-5);font-size:0.95rem;color:var(--c-text)">
+      <strong>$220K investment. $1.5M+ revenue potential. 73%+ savings versus internal build. Operational from day one.</strong>
+    </p>
+  </div>
+
+    <!-- Investment Card -->
+  <div class="invest-card" style="margin-top:var(--s-7)">
+    <div class="pricing-split">
+      <div class="pricing-component" style="border-right:1px solid var(--c-border)">
+        <p class="eyebrow" style="color:var(--c-hot);margin-bottom:var(--s-3)">Build Fee</p>
+        <div class="pricing-amount" style="color:var(--c-text)">$40,000</div>
+        <div class="pricing-label">One-time &bull; Due at signing</div>
+        <p class="pricing-desc">Complete architecture, configuration, and launch of all four engines, 7 character brands, attribution system, Growth Brain, compliance gate, and distribution infrastructure.</p>
+      </div>
+      <div class="pricing-component">
+        <p class="eyebrow" style="color:var(--c-cool);margin-bottom:var(--s-3)">Monthly Retainer</p>
+        <div class="pricing-amount" style="color:var(--c-text)">$15,000<span style="font-size:0.45em;color:var(--c-text-secondary)">/mo</span></div>
+        <div class="pricing-label">Ongoing &bull; Begins once engines are live</div>
+        <p class="pricing-desc">Dedicated full-time operator running all four engines daily. Content production, affiliate management, community operations, reporting, optimization, and compliance.</p>
+      </div>
+    </div>
+
+    <div style="border-top:1px solid var(--c-border);padding-top:var(--s-5);margin-top:var(--s-5)">
+      <h4 style="margin-bottom:var(--s-4)">What's Included</h4>
+      <ul style="list-style:none;padding:0;margin:0;font-size:0.9rem;color:var(--c-text-secondary)">
+        <li style="padding:var(--s-2) 0;border-bottom:1px solid var(--c-border)">&#10003;&ensp;Complete build and configuration of all 4 engines (25 deliverables)</li>
+        <li style="padding:var(--s-2) 0;border-bottom:1px solid var(--c-border)">&#10003;&ensp;7 AI character brands — storylines, visuals, voice, platform presence</li>
+        <li style="padding:var(--s-2) 0;border-bottom:1px solid var(--c-border)">&#10003;&ensp;5-platform distribution system (TikTok, IG, YouTube, X, community)</li>
+        <li style="padding:var(--s-2) 0;border-bottom:1px solid var(--c-border)">&#10003;&ensp;End-to-end attribution configuration in Lockly's back office</li>
+        <li style="padding:var(--s-2) 0;border-bottom:1px solid var(--c-border)">&#10003;&ensp;Growth Brain AI knowledge base — natural language queryable</li>
+        <li style="padding:var(--s-2) 0;border-bottom:1px solid var(--c-border)">&#10003;&ensp;4-layer compliance architecture (character, memory, gambling vertical, operator)</li>
+        <li style="padding:var(--s-2) 0;border-bottom:1px solid var(--c-border)">&#10003;&ensp;Affiliate sourcing, vetting, outreach, deal management, sub-attribution</li>
+        <li style="padding:var(--s-2) 0;border-bottom:1px solid var(--c-border)">&#10003;&ensp;Community bots (Discord + Telegram), win announcements, bonus distribution</li>
+        <li style="padding:var(--s-2) 0;border-bottom:1px solid var(--c-border)">&#10003;&ensp;Daily briefings, weekly scorecards, monthly board reports</li>
+        <li style="padding:var(--s-2) 0;border-bottom:1px solid var(--c-border)">&#10003;&ensp;Dedicated full-time operator — your single point of contact</li>
+        <li style="padding:var(--s-2) 0">&#10003;&ensp;All AI infrastructure, API costs, and tooling included</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Scope Boundaries -->
+  <div class="scope-grid" style="margin-top:var(--s-7)">
+    <div>
+      <h4 style="margin-bottom:var(--s-4);color:var(--c-win)">Morpheus Owns</h4>
+      <ul class="scope-list scope-included">
+        <li>All 4 engine builds and daily operations</li>
+        <li>Content production pipeline end-to-end</li>
+        <li>Affiliate sourcing, vetting, and management</li>
+        <li>Community bot deployment and moderation</li>
+        <li>Attribution configuration and tracking</li>
+        <li>All reporting (daily, weekly, monthly)</li>
+        <li>Compliance gate operation</li>
+        <li>AI infrastructure and API costs</li>
+      </ul>
+    </div>
+    <div>
+      <h4 style="margin-bottom:var(--s-4);color:var(--c-text-tertiary)">Outside This Scope</h4>
+      <ul class="scope-list scope-excluded">
+        <li>Lockly's existing back office and internal systems (Morpheus connects, does not modify)</li>
+        <li>Legal and regulatory compliance review (Lockly retains full regulatory responsibility)</li>
+        <li>Direct player communication, customer support, and dispute resolution</li>
+        <li>Paid advertising management</li>
+        <li>Existing affiliate relationships and their terms</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider" />
+
+<!-- S9 — GET STARTED -->
+<section id="start" class="cta-section">
+  <p class="eyebrow">Next Step</p>
+  <h2>Get Started</h2>
+  <p style="color:var(--c-text-secondary);margin-top:var(--s-4)">Three steps from here to a fully operational growth engine.</p>
+
+  <div class="step-grid">
+    <div>
+      <div class="step-number">1</div>
+      <h4>Schedule Kickoff</h4>
+      <p style="font-size:0.88rem;color:var(--c-text-secondary)">30-minute call to align on priorities, access requirements, and approval workflows.</p>
+    </div>
+    <div>
+      <div class="step-number">2</div>
+      <h4>We Configure &amp; Deploy</h4>
+      <p style="font-size:0.88rem;color:var(--c-text-secondary)">Attribution configured, engines built, characters deployed, compliance gate activated.</p>
+    </div>
+    <div>
+      <div class="step-number">3</div>
+      <h4>Your Daily Brief Arrives</h4>
+      <p style="font-size:0.88rem;color:var(--c-text-secondary)">Every morning: attributed players, top content, community growth, action items. The machine is running.</p>
+    </div>
+  </div>
+
+  <a href="mailto:nick@morpheus-ai.com?subject=Lockly%20×%20Morpheus%20—%20Let's%20Go" class="btn btn-hot btn-xl" style="margin-top:var(--s-6)">Schedule Kickoff Call</a>
+  <p style="font-family:var(--ff-mono);font-size:0.72rem;color:var(--c-text-tertiary);margin-top:var(--s-7)">
+    CONFIDENTIAL &mdash; Prepared for Lockly.io leadership &bull; Morpheus AI &copy; 2026
+  </p>
+</section>
+
+<hr class="section-divider" />
+
+<!-- APPENDIX -->
+<section class="section" id="appendix">
+  <p class="eyebrow">Appendix</p>
+
+  <!-- A: Full SOW Table -->
+  <details>
+    <summary>A: Full 25 SOW Deliverables</summary>
+    <div style="padding:var(--s-5);background:var(--c-surface);border:1px solid var(--c-border);border-top:none;border-radius:0 0 var(--r-md) var(--r-md);overflow-x:auto">
+      <table class="sow-table">
+        <thead>
+          <tr><th>#</th><th>Deliverable</th><th>Engine</th><th>Ownership</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="sow-id">1.1</td><td>Prospect Scraping &amp; Qualification System</td><td style="color:var(--engine-01)">01</td><td>Morpheus builds &amp; operates</td></tr>
+          <tr><td class="sow-id">1.2</td><td>Multi-Channel Outreach Sequences</td><td style="color:var(--engine-01)">01</td><td>Morpheus builds, writes &amp; operates</td></tr>
+          <tr><td class="sow-id">1.3</td><td>NGR Deal Pipeline &amp; Sub-Attribution</td><td style="color:var(--engine-01)">01</td><td>Morpheus manages, Lockly approves terms</td></tr>
+          <tr><td class="sow-id">1.4</td><td>Pre-VPN Lead Capture Funnel</td><td style="color:var(--engine-01)">01</td><td>Morpheus builds &amp; operates</td></tr>
+          <tr><td class="sow-id">1.5</td><td>Influencer Vetting Protocol</td><td style="color:var(--engine-01)">01</td><td>Morpheus operates</td></tr>
+          <tr><td class="sow-id">1.6</td><td>Weekly Affiliate Performance Report</td><td style="color:var(--engine-01)">01</td><td>Morpheus delivers</td></tr>
+          <tr><td class="sow-id">2.1</td><td>Automated Win Announcement System</td><td style="color:var(--engine-02)">02</td><td>Morpheus builds &amp; operates</td></tr>
+          <tr><td class="sow-id">2.2</td><td>Daily Bonus Code Distribution</td><td style="color:var(--engine-02)">02</td><td>Morpheus operates, Lockly supplies codes</td></tr>
+          <tr><td class="sow-id">2.3</td><td>Community Discovery &amp; Organic Growth</td><td style="color:var(--engine-02)">02</td><td>Morpheus operates</td></tr>
+          <tr><td class="sow-id">2.4</td><td>VIP Player Alert System</td><td style="color:var(--engine-02)">02</td><td>Morpheus builds, Lockly owns player comms</td></tr>
+          <tr><td class="sow-id">2.5</td><td>X/Twitter Content Pipeline</td><td style="color:var(--engine-02)">02</td><td>Morpheus creates &amp; schedules</td></tr>
+          <tr><td class="sow-id">2.6</td><td>Weekly Community Health Report</td><td style="color:var(--engine-02)">02</td><td>Morpheus delivers</td></tr>
+          <tr><td class="sow-id">3.1</td><td>Attribution Configuration</td><td style="color:var(--engine-03)">03</td><td>Morpheus configures, both verify</td></tr>
+          <tr><td class="sow-id">3.2</td><td>Lockly Growth Brain</td><td style="color:var(--engine-03)">03</td><td>Morpheus builds &amp; maintains</td></tr>
+          <tr><td class="sow-id">3.3</td><td>Daily Growth Briefing</td><td style="color:var(--engine-03)">03</td><td>Morpheus delivers every morning</td></tr>
+          <tr><td class="sow-id">3.4</td><td>Engine Scorecards</td><td style="color:var(--engine-03)">03</td><td>Morpheus delivers weekly</td></tr>
+          <tr><td class="sow-id">3.5</td><td>Geo Performance Layer</td><td style="color:var(--engine-03)">03</td><td>Morpheus delivers weekly</td></tr>
+          <tr><td class="sow-id">3.6</td><td>Monthly Board Report</td><td style="color:var(--engine-03)">03</td><td>Morpheus delivers, Nick reviews</td></tr>
+          <tr><td class="sow-id">4.1</td><td>Character &amp; Storyline Architecture</td><td style="color:var(--engine-04)">04</td><td>Morpheus creates, Lockly approves</td></tr>
+          <tr><td class="sow-id">4.2</td><td>AI Video Production Pipeline</td><td style="color:var(--engine-04)">04</td><td>Morpheus operates</td></tr>
+          <tr><td class="sow-id">4.3</td><td>Multi-Platform Distribution System</td><td style="color:var(--engine-04)">04</td><td>Morpheus operates, Lockly holds credentials</td></tr>
+          <tr><td class="sow-id">4.4</td><td>LitrBull Community Activation</td><td style="color:var(--engine-04)">04</td><td>Morpheus designs, both approve</td></tr>
+          <tr><td class="sow-id">4.5</td><td>UGC Amplification Loop</td><td style="color:var(--engine-04)">04</td><td>Morpheus operates, Lockly approves each use</td></tr>
+          <tr><td class="sow-id">4.6</td><td>Content A/B Testing &amp; Optimization</td><td style="color:var(--engine-04)">04</td><td>Morpheus operates, monthly report</td></tr>
+          <tr><td class="sow-id">SOW 25</td><td>Dedicated Full-Time Operator</td><td style="color:var(--c-text-secondary)">All</td><td>Morpheus provides</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+
+  <!-- B: Lockly's Responsibilities -->
+  <details>
+    <summary>B: Lockly's Responsibilities</summary>
+    <div style="padding:var(--s-5);background:var(--c-surface);border:1px solid var(--c-border);border-top:none;border-radius:0 0 var(--r-md) var(--r-md)">
+      <p style="font-size:0.9rem;color:var(--c-text-secondary);margin-bottom:var(--s-4)">For Morpheus to deliver on the scope above, Lockly provides:</p>
+      <ul style="list-style:none;padding:0;margin:0;font-size:0.9rem;color:var(--c-text-secondary)">
+        <li style="padding:var(--s-2) 0;border-bottom:1px solid var(--c-border)"><strong style="color:var(--c-text)">Back-office read access</strong> &mdash; for attribution configuration, player data (opaque IDs), and all reporting</li>
+        <li style="padding:var(--s-2) 0;border-bottom:1px solid var(--c-border)"><strong style="color:var(--c-text)">AI platform API credentials</strong> &mdash; for Engine 04 content production on Lockly's existing platform</li>
+        <li style="padding:var(--s-2) 0;border-bottom:1px solid var(--c-border)"><strong style="color:var(--c-text)">Review and approval</strong> &mdash; of all content, messaging, and bonus structures (Morpheus commits to 24h turnaround on approval requests)</li>
+        <li style="padding:var(--s-2) 0;border-bottom:1px solid var(--c-border)"><strong style="color:var(--c-text)">Single point of contact</strong> &mdash; for weekly alignment calls and approval flows</li>
+        <li style="padding:var(--s-2) 0;border-bottom:1px solid var(--c-border)"><strong style="color:var(--c-text)">Bonus codes and incentive structures</strong> &mdash; weekly batch supply with terms (Morpheus recommends, Lockly decides)</li>
+        <li style="padding:var(--s-2) 0;border-bottom:1px solid var(--c-border)"><strong style="color:var(--c-text)">VIP threshold definitions</strong> &mdash; cumulative deposit, win, and reactivation triggers for the VIP alert system</li>
+        <li style="padding:var(--s-2) 0"><strong style="color:var(--c-text)">Player UGC permissions</strong> &mdash; Lockly manages the player-facing permission process for win story content</li>
+      </ul>
+    </div>
+  </details>
+
+  <!-- C: Glossary -->
+  <details>
+    <summary>C: Glossary</summary>
+    <div style="padding:var(--s-5);background:var(--c-surface);border:1px solid var(--c-border);border-top:none;border-radius:0 0 var(--r-md) var(--r-md)">
+      <table class="sow-table">
+        <thead><tr><th>Term</th><th>Definition</th></tr></thead>
+        <tbody>
+          <tr><td><strong>NGR</strong></td><td>Net Gaming Revenue &mdash; total wagers minus total payouts, the fundamental revenue metric for a casino operator</td></tr>
+          <tr><td><strong>FTD</strong></td><td>First-Time Deposit &mdash; the conversion event when a new player makes their initial deposit</td></tr>
+          <tr><td><strong>Attribution</strong></td><td>The system that traces a player back to the specific content, affiliate, or community that brought them to Lockly</td></tr>
+          <tr><td><strong>Sub-attribution</strong></td><td>A tracking tag that links a player to both the affiliate who referred them and the Morpheus parent tag, ensuring correct revenue accounting at all levels</td></tr>
+          <tr><td><strong>Growth Brain</strong></td><td>Morpheus's persistent AI knowledge base that stores all attribution data, campaign performance, content metrics, and enables natural-language queries against live data</td></tr>
+          <tr><td><strong>Compliance Gate</strong></td><td>The 4-layer review pipeline (character canon, character memory, gambling vertical rules, operator approval) that every piece of content must pass before distribution</td></tr>
+          <tr><td><strong>Geo-gating</strong></td><td>Restricting content distribution to permitted geographic regions. Primary targets: LATAM (Brazil, Mexico), Africa (Nigeria), SEA (Philippines). Restricted: US states, UK, regulated EU</td></tr>
+          <tr><td><strong>CCU</strong></td><td>Concurrent Users &mdash; the number of active members in a community channel at a given time</td></tr>
+          <tr><td><strong>LTV</strong></td><td>Lifetime Value &mdash; the projected total NGR a player generates over their entire relationship with the platform</td></tr>
+          <tr><td><strong>BRT</strong></td><td>Brasília Time (UTC-3) &mdash; the primary timezone for operational cadence, aligned with the Brazil-first geo strategy</td></tr>
+          <tr><td><strong>UGC</strong></td><td>User-Generated Content &mdash; in this context, real player wins (with explicit permission) reformatted as character-voice content</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+</section>
+
+<!-- FOOTER -->
+<footer style="text-align:center;padding:var(--s-7) var(--s-6);border-top:1px solid var(--c-border)">
+  <p style="font-family:var(--ff-mono);font-size:0.72rem;color:var(--c-text-tertiary);margin:0">
+    Lockly &times; Morpheus &mdash; Scope of Work v4 &bull; Confidential &bull; 2026
+  </p>
+</footer>
+
+<!-- SCRIPT -->
+<script>
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t) t.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
+
+const nav=document.querySelector('.nav');
+let last=0;
+window.addEventListener('scroll',()=>{
+  const y=window.scrollY;
+  nav.style.transform=y>last&&y>100?'translateY(-100%)':'translateY(0)';
+  nav.style.transition='transform 0.3s ease';
+  last=y;
+},{passive:true});
+</script>
+</body>
+</html>
